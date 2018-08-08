@@ -16,83 +16,58 @@ Release Checklist
 
 For a successful release, Eclipse Lyo project leads must:
 
-1.   Write a release roadmap and decide on the:
-   -   version
-   -   kind of the release (major, minor, service)
-   -   Create a new Lyo release entry.
-2.   Create a new branch in case of a service release.
-
--   Get the job done!
-
--   File all the necessary CQs ASAP.
-
--   make sure to mark every Bugzilla issue with the milestone that corresponds to the version of the upcoming release.
-
--   make sure to mark every Github issue under the "Eclipse Lyo" project.
-
--   Request a release review unless it is a service release.
-
--   Create an IP log.
-
--   Request an IP log review.
-
--   Request a PMC approval.
-
--   Pass the IP log review.
-
--   Pass the release review.
-
--   Deploy the artifacts approved for release.
-
--   Drop the SNAPSHOT qualifier from the repos and merge those patches in the right order: core goes first, then client & server and then the rest.
-
--   Use manual Hudson build configs to trigger the copying of the artifacts ready for the release to the stable update site (to "promote" those 'edge' builds to 'stable').
-
--   Tag the the release commit in every repo with the 'v#.#.#' label.
-
--   Update the eclipse.org/lyo homepage to point to new relesase artefacts and Javadocs by pushing a Gerrit patch for <https://git.eclipse.org/c/gerrit/www.eclipse.org/lyo.git/> repository.
-
--   Change all modifiers from the last release to SNAPSHOT/.qualifier to the next minor version (if a minor or a major release was done; no action is needed on a dedicated service branch).
-
--   Update all READMEs to include a new version modifier in the Maven instructions (can be combined with the previous action).
-
--   Write up a summary (changelog) of the release and
-
--   Update the release description on the [Lyo project page](https://projects.eclipse.org/projects/technology.lyo).
-
--   Send the release announcement to the 'lyo-dev' mailing list.
-
--   Post an announcement to the OSLC discussion forum.
+1. Write a release roadmap and decide on the:
+    -   version
+    -   kind of the release (major, minor, service)
+1. Create a new Lyo release entry.
+1. Create a new branch in case of a service release.
+1. Get the job done!
+    - File all the necessary CQs ASAP.
+    - make sure to mark every Bugzilla issue with the milestone that corresponds to the version of the upcoming release.
+    - make sure to mark every Github issue under the "Eclipse Lyo" project.
+1. Request a release review unless it is a service release.
+1. Create an IP log.
+1. Request an IP log review.
+1. Request a PMC approval.
+1. Pass the IP log review.
+1. Pass the release review.
+1. Deploy the artifacts approved for release.
+    - Drop the SNAPSHOT qualifier from the repos and merge those patches in the right order: core goes first, then client & server and then the rest.
+    - Use manual Hudson build configs to trigger the copying of the artifacts ready for the release to the stable update site (to "promote" those 'edge' builds to 'stable').
+1. Tag the the release commit in every repo with the 'v#.#.#' label.
+1. Update the eclipse.org/lyo homepage to point to new relesase artefacts and Javadocs by pushing a Gerrit patch for <https://git.eclipse.org/c/gerrit/www.eclipse.org/lyo.git/> repository.
+1. Change all modifiers from the last release to SNAPSHOT/.qualifier to the next minor version (if a minor or a major release was done; no action is needed on a dedicated service branch).
+1. Update all READMEs to include a new version modifier in the Maven instructions (can be combined with the previous action).
+1. Write up a summary (changelog) of the release and
+    - Update the release description on the [Lyo project page](https://projects.eclipse.org/projects/technology.lyo).
+    - Send the release announcement to the 'lyo-dev' mailing list.
+    - Post an announcement to the OSLC discussion forum.
 
 Checklist item description
 ==========================
 
 NB! If you have trouble seeing any of the links, make sure you have logged in on the webpage. Eclipse login process is hopelessly broken as sessions do not span subdomains, eg you'd have to log in twice to [https://projects.eclipse.org](https://projects.eclipse.org/) and [https://account.eclipse.org](https://account.eclipse.org/)
 
-§1 Release roadmap
+1 Release roadmap
 ------------------
 
 Every time Lyo makes a release, it seems very clear what the main feature of the release is. As the time goes by, more and more stuff starts piling on and in the end, we end up with 20+ issues scheduled for the upcoming release just a few weeks before the release date. CQs, code reviews, and manual integration testing procedures make it virtually impossible to fit many issues into a tight schedule.
 
 The key to a successful Lyo release is an efficient pipelining:
 
--   File CQs as early as possible.
-
--   Sync the patches to Lyo Core with the patches to Lyo Designer.
-
--   Be ready to rebase & merge when a few key stakeholders are ready to do extensive testing.
+- File CQs as early as possible.
+- Sync the patches to Lyo Core with the patches to Lyo Designer.
+- Be ready to rebase & merge when a few key stakeholders are ready to do extensive testing.
 
 Write down a Google doc detailing:
 
--   Version number. It also reflects whether the release is major, minor, or service.
-
--   It is helpful to perform two kinds of Bugzilla searches: look for the oldest issues and either close them as wontfix or schedule them; look for the issues postponed till 2.x.x and decide if this release is the time you finally deal with them!
-
--   Try to make sure you only put the issues for which you got a commitment to submit a patch from someone within the next few weeks. Otherwise, you have something close to 80% chance of doing the work yourself or postponing the issue till the next release.
+- Version number. It also reflects whether the release is major, minor, or service.
+    - It is helpful to perform two kinds of Bugzilla searches: look for the oldest issues and either close them as wontfix or schedule them; look for the issues postponed till 2.x.x and decide if this release is the time you finally deal with them!
+    - Try to make sure you only put the issues for which you got a commitment to submit a patch from someone within the next few weeks. Otherwise, you have something close to 80% chance of doing the work yourself or postponing the issue till the next release.
 
 The set of features is not set in stone and you can always release more, especially if the patches are very simple or concert security.
 
-§2 Release entry
+2 Release entry
 ----------------
 
 Eclipse requires every project to do something similar to what I described in the previous section, but in a more formal way. The most important difference is that the release date must be set here. A minor or a major release can only happen after a release review have taken place.
@@ -111,7 +86,7 @@ NB!  The version you input here will be matched to the Bugzilla target milestone
 
 NB! The release entry is used internally to pull the project versions, so you will be able to create an IP log for 2.4.0 only after you create the 2.4.0 release itself.
 
-§3 Working on the new release
+3 Working on the new release
 -----------------------------
 
 Make sure to file the CQs as soon as possible! See the details about how to do that in the next section.
