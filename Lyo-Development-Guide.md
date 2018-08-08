@@ -17,9 +17,9 @@ Release Checklist
 For a successful release, Eclipse Lyo project leads must:
 
 1.   Write a release roadmap and decide on the:
- -   version
- -   kind of the release (major, minor, service)
- -   Create a new Lyo release entry.
+   -   version
+   -   kind of the release (major, minor, service)
+   -   Create a new Lyo release entry.
 2.   Create a new branch in case of a service release.
 
 -   Get the job done!
