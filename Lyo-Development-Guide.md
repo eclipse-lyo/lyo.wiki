@@ -8,9 +8,7 @@ Acronyms
 ========
 
 -   IP: Intellectual Property
-
 -   PMC: Project Management Committee aka "Chris Aniszczyk" :D
-
 -   EMO: Eclipse Management Organization, aka emo@eclipse.org where Sharon or Wayne usually reply.
 
 Release Checklist
@@ -18,15 +16,11 @@ Release Checklist
 
 For a successful release, Eclipse Lyo project leads must:
 
--   Write a release roadmap and decide on the:
-
--   version
-
--   kind of the release (major, minor, service)
-
--   Create a new Lyo release entry.
-
--   Create a new branch in case of a service release.
+1.   Write a release roadmap and decide on the:
+ -   version
+ -   kind of the release (major, minor, service)
+ -   Create a new Lyo release entry.
+2.   Create a new branch in case of a service release.
 
 -   Get the job done!
 
