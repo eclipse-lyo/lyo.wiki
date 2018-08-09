@@ -59,13 +59,16 @@ The key to a successful Lyo release is an efficient pipelining:
 - Sync the patches to Lyo Core with the patches to Lyo Designer.
 - Be ready to rebase & merge when a few key stakeholders are ready to do extensive testing.
 
-Write down a Google doc detailing:
+Create a Wiki page in this wiki detailing:
 
 - Version number. It also reflects whether the release is major, minor, or service.
     - It is helpful to perform two kinds of Bugzilla searches: look for the oldest issues and either close them as wontfix or schedule them; look for the issues postponed till 2.x.x and decide if this release is the time you finally deal with them!
     - Try to make sure you only put the issues for which you got a commitment to submit a patch from someone within the next few weeks. Otherwise, you have something close to 80% chance of doing the work yourself or postponing the issue till the next release.
 
 The set of features is not set in stone and you can always release more, especially if the patches are very simple or concert security.
+
+Note: It might be prudent to create the next milestone version at this stage. This way, as you get ready to release 2.4.0, any issue that has to be postponed, can be assigned to the 2.5.0 milestone in Bugzilla or Github.
+
 
 2 Release entry
 ----------------
@@ -93,72 +96,55 @@ Make sure to file the CQs as soon as possible! See the details about how to do t
 
 We keep a simple approach of using master as a single dev branch and using feature branches to prepare code for review via Github pull requests (formerly Gerrit patches). The workflow is the following (for the Lyo committers with the write access):
 
--   pull the most recent changes on 'master'
-
--   create a new "feature" branch, preferably named
-
--   with a few simple keywords so that it is easier to switch between them -- if the change is small and submitted as a pull request without an accompanying Github issue;
-
--   using format 'b###-key-words' if there is a bug '###' targeted by this branch.
-
+- pull the most recent changes on 'master'
+- create a new "feature" branch, preferably named
+    - with a few simple keywords so that it is easier to switch between them -- if the change is small and submitted as a pull request without an accompanying Github issue;
+    - using format 'b###-key-words' if there is a bug '###' targeted by this branch.
 -   make changes and commit them
-
--   make sure to update the copyright headers with
-
--   the year
-
--   your name if there was a significant contribution
-
--   make sure that the 'artifactId' ALWAYS has a 'SNAPSHOT' ending unless it is a release commit
-
--   follow the code style
-
--   strip trailing space
-
--   use spaces
-
--   use the Google-like code style ([Eclipse formatter profiles for Lyo](https://gitlab.com/assume/docs/blob/master/kb/java/codestyle.md) are available for download)
-
--   but try to reformat only the code you have touched (to make the review process easier)
-
--   make sure you still add the Signed-off-by line; the Change-Id is no longer necessary.
+    - make sure to update the copyright headers with
+        - the year
+        - your name if there was a significant contribution
+    - make sure that the 'artifactId' ALWAYS has a 'SNAPSHOT' ending unless it is a release commit
+    -follow the code style
+        - strip trailing space
+        - use spaces
+        - use the Google-like code style ([Eclipse formatter profiles for Lyo](https://gitlab.com/assume/docs/blob/master/kb/java/codestyle.md) are available for download)
+        - but try to reformat only the code you have touched (to make the review process easier)
+    - make sure you still add the Signed-off-by line; the Change-Id is no longer necessary.
 
 NB! If you are working on a service release, make sure you have started by creating a '#.#-dev' branch off the 'v#.#.0' tag before preparing any pull requests. The subsequent pull requests shall target this development branch and not the master.
 
 ### Managing issues & pull requests
 
--   There are 3 ways to merge a pull request in Github. Please use Squash option most of the time (equivalent of how our process in Gerrit worked -- one merge creates a new commit on master).
+There are 3 ways to merge a pull request in Github. Please use Squash option most of the time (equivalent of how our process in Gerrit worked -- one merge creates a new commit on master).
 
 -   If you had a large branch, which had other PRs merged into it, then you can use Rebase & merge.
-
 -   Avoid classical merging in most cases, it will create a tangle of branches, which are not all that relevant given the small scale of our development process.
 
--   When a PR is merged, it is possible to automatically close issues associated with it. Just edit the description of the pull request and add a line saying "Closes #nnn" before you merge the PR.
+When a PR is merged, it is possible to automatically close issues associated with it. Just edit the description of the pull request and add a line saying "Closes #nnn" before you merge the PR.
 
--   Pull requests and issues are scattered across the projects, which makes it hard to track them (as opposed to a central Bugzilla). It can be resolved by putting all PRs and issues under the [Eclipse Lyo Github project board](https://github.com/orgs/eclipse/projects/1?fullscreen=true). Every time you open an issue or PR, make sure it is assigned the right project:\
+Pull requests and issues are scattered across the projects, which makes it hard to track them (as opposed to a central Bugzilla). It can be resolved by putting all PRs and issues under the [Eclipse Lyo Github project board](https://github.com/orgs/eclipse/projects/1?fullscreen=true). Every time you open an issue or PR, make sure it is assigned the right project:\
     ![](https://lh3.googleusercontent.com/hDhWU3NHLKM987buxLfSQ1Veimt1Nv62LID6cAcF9xUv64KwP5zrA3-y913-GTnKSWn_1DS2trMhk-hZblOQpL9vw933sZkh38RZCY4Jh68Nh_QHI5u296xN5uQNc5yzNQ)
 
--   Please use labels to indicate if the issue stuck for some reason or when you have verified the correctness of the patch (Github only allows to do a +1 code review):\
+Please use labels to indicate if the issue stuck for some reason or when you have verified the correctness of the patch (Github only allows to do a +1 code review):\
     ![](https://lh3.googleusercontent.com/1W1lINcPX8nmnLnV7xh2fG7B5KuF2yBBXK-HS5-EhBM3YSvuuCLKcwhhiBKn7QpCQIwPGuRt3YlxYqL2eqH_WlAXIVBU2-mjmpLi2Ct-UpYfxlLgKclHtykgv2-hCMIlPw)
 
--   Existence of the GH issues and the corresponding PRs clutters the task board. What I do is to move the issue into the 'Blocked' swimlane once there is a PR for it. PR becomes the main task. When the PR is merged, it causes the issue to be closed. The project board is configured to move merged pull requests and closed issues into the 'Closed' swimlane.
+Existence of the GH issues and the corresponding PRs clutters the task board. What I do is to move the issue into the 'Blocked' swimlane once there is a PR for it. PR becomes the main task. When the PR is merged, it causes the issue to be closed. The project board is configured to move merged pull requests and closed issues into the 'Closed' swimlane.
 
-§4 Filing CQs
+4 Filing CQs
 -------------
 
 CQs must be filed:
 
--   for each new library used,
-
--   for each new version of the library used,
-
--   for each transitive dependency of the library and their new versions.
+- for each new library used,
+- for each new version of the library used,
+- for each transitive dependency of the library and their new versions.
 
 NB! Eclipse libraries do not require CQs, so no need to CQ Jetty, or RDF4j etc.
 
 The most reliable way to generate a list of the libraries that potentially need CQs is to get a complete list of dependencies via Maven:
 
-mvn dependency:list | grep :jar: | grep INFO | sort -u
+`mvn dependency:list | grep :jar: | grep INFO | sort -u`
 
 Such lists can also built at the level of the uberpom (more on this later), but you need to be careful to run this command separately on Maven projects which require Type B validated dependencies (most of Lyo) and on Maven projects that are fine with the Type A dependencies (currently, only 'lyo-validation' is such a project).
 
@@ -166,15 +152,15 @@ The easiest approach to reduce the workload is to write the output from 'sort' i
 
 We only started to use this approach from Lyo 2.4.0 release and onwards, so it will be possible to do nice diffs from 2.5.0 onwards. The reason is that we only learned about the need to CQ transitive dependencies only after releasing 2.3.0. For the very same reason, we cannot trust the 2.4.0-SNAPSHOT..2.3.0 dependency diff to produce an exhaustive set of the libraries that require CQs, because we likely missed some transitive dependencies in the past.
 
-TODO Jad leave some of your superpower CQ tips here.
+- [ ] Jad leave some of your superpower CQ tips here.
 
-PRO TIP  If the library is well-known and comes from a reputable source, for example Google Guava or Apache Jena, you can request a Parallel IP Process to be applied:
+PRO TIP: If the library is well-known and comes from a reputable source, for example Google Guava or Apache Jena, you can request a Parallel IP Process to be applied:
 
 ![](https://lh6.googleusercontent.com/nf6betkuGVLyZuRgImEQtegCbdaEBZn9XgreMrJ43oP6pE1v3g1-rks5YdovrtfhGy_MdjtMXVQS_yhpf4l2ON7QPHTXbBfAdR0eLM2cbWOzv_DvyeyV5uWsRmT5QWPtvA)
 
 Parallel IP Process allows you to merge a pull request without waiting for the CQ to be finished. There is teeny-tiny chance that the commits from the pull request might have to be reverted in case some nasty stuff gets discovered.
 
-§5 Schedule a Release review
+5 Schedule a Release review
 ----------------------------
 
 After you create a release entry, you will be prompted to schedule a review for it:
@@ -187,11 +173,10 @@ You will be given the next two "Wednesday" options:
 
 I recommend to request the review when all CQs have been filed. Because the review will fail if you don't get the IP log reviewed. One trick is to schedule a review and request an IP log review when you still have a lot of CQs pending. Doing so will put pressure on the IP team and they will likely prioritise your CQ requests. There are two exceptions:
 
--   you set a release date really soon -- Eclipse IP folks will get pretty mad at you.
+- you set a release date really soon -- Eclipse IP folks will get pretty mad at you.
+- you set a release date [close to the Eclipse IDE release](https://en.wikipedia.org/wiki/Eclipse_(software)#Releases) (end of June) -- Eclipse IP folks will simply ignore all your CQ requests :)
 
--   you set a release date [close to the Eclipse IDE release](https://en.wikipedia.org/wiki/Eclipse_(software)#Releases) (end of June) -- Eclipse IP folks will simply ignore all your CQ requests :)
-
-§6 IP Log review
+6 IP Log review
 ----------------
 
 From the same Project page an IP Log review can be requested:
@@ -206,7 +191,7 @@ A CQ will be created that you can track:
 
 ![](https://lh5.googleusercontent.com/QxltvvUkyeDesp5mulr2xz-m0EgCxk_Z7ubdxzwWm2-H9cJwtR1nXuPxVK3pkUqT3z0LA1qsWnamcGZnXAUyMryb9vBCuX02qcQLvf0UH4C-6rexJGXPZ-JXgqnjWg0niQ)
 
-§7 Pass the Release Review
+7 Pass the Release Review
 --------------------------
 
 Eclipse EMO will typically create a Bugzilla bug at some point:
@@ -225,14 +210,13 @@ The rationale for this is that the email will get prepopulated with the right em
 
 NB! This will require you to join the 'technology-pmc' mailing list but it gets a lot of "spam" from all the other project leads. The nice way to fix this was to stay subscribed to the list but disable email delivery on the Mailman list options page. The page is no longer available after the redesign.
 
-§8 Preparing the repos for a release
+8 Preparing the repos for a release
 ------------------------------------
 
 Lyo delivers two main kinds of artefacts:
 
--   JARs in the Eclipse Maven repo
-
--   Eclipse Plugins as a P2 update site
+- JARs in the Eclipse Maven repo
+- Eclipse Plugins as a P2 update site
 
 The first is fully automated, the latter requires manual copy operation once the edge build is over.
 
@@ -300,23 +284,18 @@ The content that is currently included in the release is (repos and projects):
 
 10. [lyo-validation](https://github.com/eclipse/lyo-validation)
 
-TODO add the TRS repos
+### TODO add the TRS repos
 
 There is a large number of other repos and projects that have fallen behind including the Bugzilla adapter sample, and the various OSLC reference implementations. Eventually these should be refactored, moved to GitHub and updated as needed.
 
 In order to push a release version of the artefact, the following needs to be done:
 
-1.  Make sure you start releasing (ie merging to master the version change patches) in the right order. The right order is the one where no release artefact has SNAPSHOT dependencies. So, release Core first, Client next --- you got the idea (see the repos and project above, they're in the right order).
-
-2.  Release Lyo Designer & OSLC4J (all of it) at the same time.
-
-3.  Change Maven artefact versions from #.#.#-SNAPSHOT to #.#.# OR #.#.#.M#. Use 'mvn versions:set -DnewVersion=#.#.#' command to do that and then push it to gerrit for review. Note this may miss some version identifiers. Grep to be sure you got them all.
-
+1. Make sure you start releasing (ie merging to master the version change patches) in the right order. The right order is the one where no release artefact has SNAPSHOT dependencies. So, release Core first, Client next --- you got the idea (see the repos and project above, they're in the right order).
+2. Release Lyo Designer & OSLC4J (all of it) at the same time.
+3. Change Maven artefact versions from #.#.#-SNAPSHOT to #.#.# OR #.#.#.M#. Use 'mvn versions:set -DnewVersion=#.#.#' command to do that and then push it to gerrit for review. Note this may miss some version identifiers. Grep to be sure you got them all.
 4.  Change Eclipse plugin versions from #.#.#.qualifier (in MANIFEST.MF) and #.#.#-SNAPSHOT (in Tycho POM files) to #.#.#.RELEASE (see below for the explanation) or #.#.#.M#. Use tycho-set-versions plugin if you want.
-
-5.  Change JSP template strings (in .mtl files) from #.#.#-SNAPSHOT to #.#.# (these have been removed, no need to updated anymore)
-
-6.  Merge the patches in the right order AND wait for the full build after merge to master to finish before merging a patch on a repo that depends on the release artefacts of the said patch.
+5. Change JSP template strings (in .mtl files) from #.#.#-SNAPSHOT to #.#.# (these have been removed, no need to updated anymore)
+6. Merge the patches in the right order AND wait for the full build after merge to master to finish before merging a patch on a repo that depends on the release artefacts of the said patch.
 
 NB! For the §4, observe the differences in the version handling between Maven and OSGi (ie Eclipse Plugins):
 
@@ -326,23 +305,19 @@ NB! For the §6, you the Retrigger functionality of Jenkins to rebuild a failed 
 
 ![](https://lh6.googleusercontent.com/StskbKG7nAETJuVy6XptPugnjbQPjed2YbsB8wzbR5Ss4Qv4rY1-0c7pkGM14Oq7PK68YRmS5MIKUoFrEBcXoboOJWZAsVRioORoa00LZDG1qZsC0xc_8svQBLhwt-SXHQ)
 
-TODO we need to write up a strict checklist for manual triggering of the Lyo Designer build configurations.
+- [ ] we need to write up a strict checklist for manual triggering of the Lyo Designer build configurations.
 
 NB! The order of the release pull request merging matters: first, you should merge lyo.core; then, you should wait for the Jenkins build to get triggered and finish; only then you can proceed to merging lyo.client & lyo.server release PRs and after them, the PRs for the rest of the repos.
 
 NB! The following locations must be checked for the right artifacts:
 
 -   Maven JARs <https://repo.eclipse.org/content/repositories/lyo-releases/org/eclipse/lyo/>
-
 -   P2 site <http://download.eclipse.org/lyo/p2/stable/?d>
-
 -   Javadocs <http://download.eclipse.org/lyo/docs/?d>
 
 Useful links
 ------------
 
--   [Github task board](https://github.com/orgs/eclipse/projects/1?fullscreen=true)
-
--   [Lyo repositories under Eclipse](https://github.com/orgs/eclipse/teams/eclipse-lyo/repositories)
-
--   [Lyo repositories under OSLC](https://github.com/orgs/OSLC/teams/lyo/repositories)
+- [Github task board](https://github.com/orgs/eclipse/projects/1?fullscreen=true)
+- [Lyo repositories under Eclipse](https://github.com/orgs/eclipse/teams/eclipse-lyo/repositories)
+- [Lyo repositories under OSLC](https://github.com/orgs/OSLC/teams/lyo/repositories)
