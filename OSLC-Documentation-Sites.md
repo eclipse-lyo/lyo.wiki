@@ -20,27 +20,27 @@ There are a number of categories of documentation we need to consider:
 ## Current storage/repo sites
 
 There are a number of places where these things are or could be stored/published:
-1. eclipse/Lyo Wiki
+1. [eclipse/Lyo Wiki](https://wiki.eclipse.org/Lyo)
     * contains a lot of out of date content
     * uses a different technology
-2. OSLC GitHub Organization - open development community for OSLC related content
+2. [OSLC GitHub Organization](https://github.com/OSLC) - open development community for OSLC related content
     * An organization of loosely related GitHub repos
     * Has limited governance and flexible, open licensing
     * Organization in which the following are developed
-        * developing-oslc-applications - OSLC Developer Guide GitHub pages
+        * developing-oslc-applications - [OSLC Developer Guide GitHub pages](http://oslc.github.io/developing-oslc-applications/)
         * oslc-site-hugo - open-services.net
         * OSLC4JS - currently doesn't have a central repo like https://github.com/eclipse/lyo 
-3. OSLC Developer Guide GitHub pages, 
+3. [OSLC Developer Guide GitHub pages](http://oslc.github.io/developing-oslc-applications/), 
     * uses Harp and HUGO
     * Currently in the OSLC GitHub organization
-4. eclipse/lyo GitHub repos
+4. [eclipse/lyo](https://github.com/eclipse/lyo) GitHub repos
     * A common repo that provides links to all eclipse/Lyo repos
     * Can be a place to put information about Lyo as a whole, how it is organized, important links, etc.
-5. open-services.net - 
-    * Developing OSLC Applications Resources entry - clones root page of OSLC Developer Guide GitHub pages, has many broken links to open-services.net content that moved to the archive
+5. [open-services.net](http://open-services.net) - 
+    * [Developing OSLC Applications](https://open-services.net/resources/developing-oslc-applications/) Resources entry - clones root page of [OSLC Developer Guide](http://oslc.github.io/developing-oslc-applications/) GitHub pages, has many broken links to open-services.net content that moved to the archive
     * Also uses HUGO
     * Currently in the OSLC GitHub organization
-6. archive.open-services.net 
+6. [archive.open-services.net](http://archive.open-services.net)
     * contains old tutorial and specification content
     * Used two different Wiki technologies, now deprecated, read only and archived
 7. OASIS docs - http://docs.oasis-open.org 
@@ -54,7 +54,7 @@ There are a number of places where these things are or could be stored/published
 
 ## Recommendations
 
-open-services.net - Primary entry point for all things OSLC
+http://open-services.net - Primary entry point for all things OSLC
 Use for all community collaboration content: articles, presentations, videos, FAQs, links to other related sites/content, etc.
 - [ ] Convert resources/developing-oslc-applications.md to a short description and link to OSLC Developer Guide on http://oslc.github.io/developing-oslc-applications/ 
 - [ ] remove resources/get-started-with-developing-oslc-applications.md
