@@ -7,7 +7,6 @@ This is the new OSLC4J client API that decouples OSLC client applications from W
 * Provide a simpler, more flexible, easier to use, and more reliable OSLC Java client API
 * Reduce the OslcClient footprint
 * Eliminate any dependency on the retired [Apache Wink](https://svn.apache.org/repos/infra/websites/production/wink/content/index.html) framework
-* 
 
 ## OSLC4J Client Architecture
 
