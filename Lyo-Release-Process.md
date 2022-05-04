@@ -3,9 +3,9 @@ The plan is to make two releases: one candidate and one final. Suggested version
 | Stage           |    SDK version   | Designer version  |
 | --------        | ---------------- | ----------------- |
 | devel           | `4.0.0-SNAPSHOT` | `4.0.0.qualifier` |
-| alpha/beta      | `4.0.0.{alpha|beta}` | `4.0.0.{alpha|beta}`|
-| candidate       | `4.0.0.RC`       | `4.0.0.RC`        |
-| final (release) | `4.0.0`          | `4.0.0.RELEASE`   |
+| alpha/beta      | `4.0.0.alpha`    | `4.0.0.alpha`|
+| candidate       | `4.0.0.CR`       | `4.0.0.CR`        |
+| final (release) | `4.0.0`          | `4.0.0.Final`   |
 | devel-next      | `4.1.0-SNAPSHOT` | `4.1.0.qualifier` |
 
 **NB!** Make sure to always to a Git revert after you made a candidate (or alpha/beta/milestone) release. This avoids double deploy of non-SNAPSHOT artifacts that can break the Jenkins build.
