@@ -12,7 +12,7 @@ The plan is to make two releases: one candidate and one final. Suggested version
 ## Admin & overall process
 
 1. Check the handbook and determine the next available Wednesday slot ([should conclude](https://www.eclipse.org/projects/handbook/#release-review) on the 1st or 3rd Wed of the month) for the release.
-2. Create a release. Make sure to include a CHANGELOG.
+2. Create a release. Paste the CHANGELOG into he Description under the Basic tab; select Type A diligence.
 3. Request release review. Will land at EMO and they will create a Gitlab ticket.
 4. Submit IP log. Will land at EMO/IP and an IPZilla ticket will be created automatically.
 5. Request a release approval from the PMC once you have a Gitlab link and (preferrable, but not strictly necessary) an approval of the IP log. It's just an email, and having the links to the release entry, Gitlab and IPzilla tickets should be enough.
