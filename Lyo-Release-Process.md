@@ -11,7 +11,7 @@ The plan is to make two releases: one candidate and one final. Suggested version
 
 ## Admin & overall process
 
-1. Check the handbook and determine the next available Wednesday slot for the release.
+1. Check the handbook and determine the next available Wednesday slot ([should conclude](https://www.eclipse.org/projects/handbook/#release-review) on the 1st or 3rd Wed of the month) for the release.
 2. Create a release. Make sure to include a CHANGELOG.
 3. Request release review. Will land at EMO and they will create a Gitlab ticket.
 4. Submit IP log. Will land at EMO/IP and an IPZilla ticket will be created automatically.
