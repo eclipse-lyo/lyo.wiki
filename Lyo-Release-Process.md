@@ -1,0 +1,140 @@
+The plan is to make two releases: one candidate and one final. Suggested version qualifiers are suggested below ([Maven version sort reference](https://stackoverflow.com/a/31482463/464590)):
+
+| Stage           |    SDK version   | Designer version  |
+| --------        | ---------------- | ----------------- |
+| devel           | `4.0.0-SNAPSHOT` | `4.0.0.qualifier` |
+| candidate       | `4.0.0.RC`       | `4.0.0.RC`        |
+| final (release) | `4.0.0`          | `4.0.0.RELEASE`   |
+| devel-next      | `4.1.0-SNAPSHOT` | `4.1.0.qualifier` |
+
+**NB!** Make sure to always to a Git revert after you made a candidate (or alpha/beta/milestone) release. This avoids double deploy of non-SNAPSHOT artifacts that can break the Jenkins build.
+
+## Admin & overall process
+
+1. Check the handbook and determine the next available Wednesday slot for the release.
+2. Create a release. Make sure to include a CHANGELOG.
+3. Request release review. Will land at EMO and they will create a Gitlab ticket.
+4. Submit IP log. Will land at EMO/IP and an IPZilla ticket will be created automatically.
+5. Request a release approval from the PMC once you have a Gitlab link and (preferrable, but not strictly necessary) an approval of the IP log. It's just an email, and having the links to the release entry, Gitlab and IPzilla tickets should be enough.
+6. Make a Beta release while you wait 2 weeks. Email lyo-dev.
+7. Make a candidate CR release after you get a GO decision for the release.
+8. Test and email CR info to lyo-dev and wait 24h. Also test that the refimpl works with the CR.
+9. Make a final release.
+10. Announce on lyo-dev, oslc-op, and the OSLC Forum.
+
+
+## Part 1: SDK libraries to Maven Central
+
+> **Minor releases on Eclipse require release review.** Make sure to schedule one ASAP, they only take place twice a month.
+
+### Phase 1a: New version, Git push, and Eclise Maven release deploy
+
+1. `mvn versions:set -DnewVersion=4.1.0.RC`  and push.
+1. We need to wait for the `lyo-monorepo` build to succeed on [Eclipse Lyo Jenkins](https://ci.eclipse.org/lyo/view/1Enabled/job/lyo-monorepo/).
+1. Tag the release
+	1. `git tag v4.1.0.M1`
+	2. `git push --tags`
+1. Create a draft release (pre-release if you are releasing a candidate) under https://github.com/eclipse/lyo/releases. Add a CHANGELOG link in the description (make sure to point to the tagged revision, not to master):
+
+![](https://i.imgur.com/kaBC5G0.png)
+
+
+### Phase 1b: Testing on OSLC RefImpl
+
+> *Note:* this a test of the SDK and not the Designer. We are not re-generating the OSLC Server code using the Designer Generator at this stage.
+
+> **NB!** Make sure to test without having any entries for the `lyo-releases` repository in the POM files. Also, it is recommended to run `rm -rf ~/.m2/repository/org/eclipse/lyo` to be 100% sure that the packages will load from Maven Central and that no modules like `parent` are forgotten.
+
+Steps:
+
+1. In the `src/pom.xml`, update the `version.lyo` and `version.lyo.oslc-ui` values.
+2. Run `mvn clean package` inside the `/src` dir.
+3. Build and start 4 Docker images by running `docker-compose up --build` from the `/src` dir.
+4. In another terminal, run `java -jar client-toolchain/target/client-toolchain-0.0.1-SNAPSHOT-jar-with-dependencies.jar` from the `/src` dir to populate servers with data.
+5. Test manually that the linking across adaptors and the Query Capability works.
+
+### Phase 1c:  Promote to Maven Central (ask Andrew)
+
+> Only Andrew has the credentials to OSSRH. They [don't support 2FA](https://issues.sonatype.org/browse/NEXUS-17372), so it's not optimal to share the credentials from the security PoV.
+
+2. Only  Andrew: Log in to https://oss.sonatype.org/#welcome (legacy host, Lyo is on the "legacy" host) and go to **[Staging Repositories](https://oss.sonatype.org/#stagingRepositories)**. Ask Andrew for 
+3. Click **Close**. This may take a few minutes. See [OSSRH docs](https://central.sonatype.org/publish/release/) for more info.
+4. Click **Release** (you may need to refresh first). Leave *Automatically Drop* option ON unless you know what you are doing (the release action is irreversible anyway).
+5. Keep refreshing from time to time. When the list becomes empty, the release is finished! Visit https://repo1.maven.org/maven2/org/eclipse/lyo/oslc4j/core/oslc4j-core/ to check if the artifacts were promoted to Maven Central from OSSRH already (this usually takes around 2hrs).
+
+### Phase 1d: Bring the master branch back to the SNAPSHOT state
+
+> Once you have confirmed that the release build has concluded, you can do these steps, no need to wait for the Maven Central promotion.
+
+Revert the release comment to go back to the snapshot version if you released a milestone build:
+
+```
+git checkout master
+git pull
+git revert --no-commit HEAD
+git commit -m "Continue the SNAPSHOT development"
+git push
+```
+
+If you released a final release, use `versions:set` to set the next planned version with the `SNAPSHOT` modifier, e.g. for 4.1.0 release:
+
+```
+git checkout master
+git pull
+mvn versions:set -DnewVersion=4.2.0-SNAPSHOT
+git commit -m "Continue the SNAPSHOT development"
+git push
+```
+
+## Part 2: Lyo Designer
+
+> Note that the OSGI bundles module and the default SDK version in the model depend on the Lyo SDK version. Make sure to finalize the Lyo #.#.#.RC release before Lyo Designer #.#.#.RC and Lyo #.#.# before Lyo Designer #.#.#.RELEASE
+
+Order of steps:
+
+1. Run `lyo-designer-release` CI step first.
+2. Run `lyo-designer-promote` CI step afterwards.
+
+Links:
+
+- [Product releases](https://download.eclipse.org/lyo/product/binaries/releases/ "https://download.eclipse.org/lyo/product/binaries/releases/")
+- [Update site releases](https://download.eclipse.org/lyo/p2/releases/)
+- [OSGi bundle releases](https://download.eclipse.org/lyo/bundle/p2/releases/)
+
+Stable:
+
+- [Update site releases](https://download.eclipse.org/lyo/p2/stable/)
+
+
+---
+
+You will need to run the steps below twice. First to release a candidate (eg. 4.0.0.RC), and then - if all goes well - make a final release (4.0.0.RELEASE). The same steps apply for both phases, except for the choice of version number. The final step has a variation, which is detailed below.
+
+1.  Switch to the master branch of LyoDesigner and do a `git pull`.
+2.  Create a new branch for the release.
+3.  Run on the command line (cd to lyo.designer folder first):  
+    `mvn -f pom.xml tycho-versions:set-version -DnewVersion='<versionNumner>' -DforceStdout -B`
+		1.  Set <versionNumber> to, e.g., 4.0.0.RC or 4.0.0.RELEASE
+		2.  That is, make sure to add .RELEASE to a final version. Otherwise update will not work.
+        3. **WARNING** Make sure Lyo Designer does not default to a SNAPSHOT version of Lyo SDK libs: `<subModelOperations xsi:type="tool_1:SetValue" featureName="lyoVersion" valueExpression="['4.0.0'/]"/>`.
+1.  For the org.eclipse.lyo.oslc4j.plugins artifact
+    - Manually change the Lyo version from which the plugins are to be made:  `<lyo.version>4.0.0</lyo.version>`. **important** you need to make sure that this version of lyo SDK actually exists on the maven central repository. that is, Lyo should always be released before we release Lyo Designer, unless you are prepared to release older versions of Lyo as plugins.
+    - Update the artifact version as well!
+1. Run the following commands in bash to verify a clean version update:
+	- `grep --exclude-dir=.git --exclude-dir=target --exclude-dir=bin -rE "qualifier" . 2>/dev/null`
+	- `grep --exclude-dir=.git --exclude-dir=target --exclude-dir=bin -rE "SNAPSHOT" . 2>/dev/null`
+1.  Push the branch and make a pull request.  
+1.  Merge. This will trigger the CI build to create artefacts on edge. (might want to go to [https://ci.eclipse.org/lyo/job/lyo-designer-master/](https://ci.eclipse.org/lyo/job/lyo-designer-master/) and manually start the build to make it faster)
+1.  Once edge is built, run the release job https://ci.eclipse.org/lyo/job/lyo-designer-release/build?delay=0sec to copy artefacts from edge to stable THis will prompt you for the version id. Enter something like `4.0.0.RELEASE`.
+1.  Once stable is built, run the promote job [https://ci.eclipse.org/lyo/job/lyo-designer-promote/](https://ci.eclipse.org/lyo/job/lyo-designer-promote/). THis will prompt you for the version id. Enter something like `4.0.0.RELEASE`.
+1. You should bring the `master` branch to a SNAPSHOT/qualifier state. 
+    1. If you just made a release candidate, (e.g., M1, RC), 
+        1. Do a Git revert and push this commit.
+        1. make sure the plugins & binaries are all ok.
+        1. Go to Step 1 above to do the final release
+    1. If you did a RELEASE (i.e., a final release), bump the version number up a bit: `mvn -f pom.xml tycho-versions:set-version -DnewVersion='<versionNumber>' -DforceStdout -B`.  Set the `<versionNumber>` to something such as `4.0.1-SNAPSHOT` or `4.1.0-SNAPSHOT`. You can push this directly to master. 
+        1. **WARNING!** Do not forget to manually change the Lyo version in `org.eclipse.lyo.oslc4j.plugins` from which the plugins are to be made. (same version as what was just been bumped to). `<lyo.version>4.1.0-SNAPSHOT</lyo.version>`
+        1. The new snapshot will be built and released to "edge"
+        1. You are done!
+    
+> In testing, make sure that the generated `Application` class has the right version ID, e.g. *Generated by Lyo Designer 4.1.0.RC* and DOES NOT include a timestamp. Timestamp is a sign of a `.qualifier` version in OSGI manifests. 
