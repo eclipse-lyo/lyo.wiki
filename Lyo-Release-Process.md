@@ -30,12 +30,15 @@ The plan is to make two releases: one candidate and one final. Suggested version
 
 ### Phase 1a: New version, Git push, and Eclise Maven release deploy
 
-1. `mvn versions:set -DnewVersion=4.1.0.RC`  and push.
-1. We need to wait for the `lyo-monorepo` build to succeed on [Eclipse Lyo Jenkins](https://ci.eclipse.org/lyo/view/1Enabled/job/lyo-monorepo/).
+1. Make sure you are on master and the repo is clean and pulled.
+1. `mvn versions:set -DnewVersion=4.1.0.xx`
+1. If the release is a `Final` one, edit the `CHANGELOG.md` and replace  `[Unreleased]` with `[#.#.#]`
+1. Push to a new branch and create a PR. Get at least one approval if the release is `Final`.
+1. We need to wait for the build to succeed on [Eclipse Lyo Jenkins](https://ci.eclipse.org/lyo/view/1Enabled/job/Lyo%20multibranch/job/master/).
 1. Tag the release
-	1. `git tag v4.1.0.M1`
+	1. `git tag v4.1.0.xx`
 	2. `git push --tags`
-1. Create a draft release (pre-release if you are releasing a candidate) under https://github.com/eclipse/lyo/releases. Add a CHANGELOG link in the description (make sure to point to the tagged revision, not to master):
+1. Create a draft release note (draft pre-release if you are releasing a candidate) under https://github.com/eclipse/lyo/releases. Add a CHANGELOG link in the description (make sure to point to the tagged revision, not to master):
 
 ![](https://i.imgur.com/kaBC5G0.png)
 
@@ -61,8 +64,9 @@ Steps:
 2. Only  Andrew: Log in to https://oss.sonatype.org/#welcome (legacy host, Lyo is on the "legacy" host) and go to **[Staging Repositories](https://oss.sonatype.org/#stagingRepositories)**. Ask Andrew for 
 3. Click **Close**. This may take a few minutes. See [OSSRH docs](https://central.sonatype.org/publish/release/) for more info.
 4. Click **Release** (you may need to refresh first). Leave *Automatically Drop* option ON unless you know what you are doing (the release action is irreversible anyway).
-5. Keep refreshing from time to time. When the list becomes empty, the release is finished! Visit https://repo1.maven.org/maven2/org/eclipse/lyo/oslc4j/core/oslc4j-core/ to check if the artifacts were promoted to Maven Central from OSSRH already (this usually takes around 2hrs).
-
+5. Publish the previously saved draft (pre)release note under https://github.com/eclipse/lyo/releases
+6. Keep refreshing from time to time. When the list becomes empty, the release is finished! Visit https://repo1.maven.org/maven2/org/eclipse/lyo/oslc4j/core/oslc4j-core/ to check if the artifacts were promoted to Maven Central from OSSRH already (this usually takes around 2hrs).
+ 
 ### Phase 1d: Bring the master branch back to the SNAPSHOT state
 
 > Once you have confirmed that the release build has concluded, you can do these steps, no need to wait for the Maven Central promotion.
@@ -83,9 +87,11 @@ If you released a final release, use `versions:set` to set the next planned vers
 git checkout master
 git pull
 mvn versions:set -DnewVersion=4.2.0-SNAPSHOT
+# Edit the `CHANGELOG.md` and add the `[Unreleased]` template from the bottom of the file to the top
 git commit -m "Continue the SNAPSHOT development"
 git push
 ```
+
 
 ## Part 2: Lyo Designer
 
