@@ -31,7 +31,7 @@ You need to make 2 major upgrades:
 
 **How should I upgrade from Lyo 2.1.2?**
 
-Make sure you have migrated to JDK 8 and continue with the steps for Lyo 2.1.2 upgrade.
+Make sure you have migrated to JDK 8 and continue with the steps for Lyo 2.2.0 upgrade.
 
 **How should I upgrade from 1.x, 2.0.0, or 3.0.0-SNAPSHOT**?
 
