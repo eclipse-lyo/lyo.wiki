@@ -11,8 +11,8 @@ Because Jena dropped JDK 8 support. They did this for 2 reasons mainly:
 
 **Why did Lyo update Jersey?**
 
-- Becase the old Jersey has a CVE (XML-related, which may impact RDF/XML processing in Lyo).
-2. Because the old Swagger/OpenAPI libraries have a CVE and the fix is in the version that is incompatible with the old version of Jersey?
+- Because the old Jersey has a CVE (XML-related, which may impact RDF/XML processing in Lyo).
+- Because the old Swagger/OpenAPI libraries have a CVE and the fix is in the version that is incompatible with the old version of Jersey?
 
 **Do you support Tomcat 10 and/or Jakarta EE?**
 
