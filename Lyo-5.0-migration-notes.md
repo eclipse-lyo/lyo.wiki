@@ -15,6 +15,7 @@
 4. Switch Lyo to `5.0.0.alpha4`
 	1. If your code fails, it's most likely due to the [SPARQL-related changes in Jena 4.3](https://jena.apache.org/documentation/sparql-apis/#changes).
 
+See [the Javadocs for 5.0.0](https://download.eclipse.org/lyo/docs/all/5.0.0.Final/apidocs/).
 
 **How should I upgrade from Lyo 2.4.0?**
 
