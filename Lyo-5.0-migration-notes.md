@@ -41,9 +41,9 @@ This is because release engineering work would take a long time and will distrac
 **Why should I upgrade to the new versions of Lyo?**
 
 1. **Lyo 5.0 addresses ⚠️ [CVE-2021-41042](https://nvd.nist.gov/vuln/detail/CVE-2021-41042)** as well as CVEs in Jena (RDF/XML-related) and Jersey.
-2. Lyo 4.1 adds oslc-ui library for easier support of OSLC Delegated UIs.
+2. Lyo 4.1 added oslc-ui library for easier support of OSLC Delegated UIs.
 3. Lyo 4.0 allows you to migrate from Apache Wink to any JAX-RS 2.0 compatible framework, e.g. Jersey 2.x. Wink is abandoned since 2015. *There was no Lyo 3.0 release because of (a) abandoning a 3.0.0-SNAPSHOT "branch" and (b) to avoid confusion with OSLC 3 spec effort.*
-4. Lyo 2.4 adds JSON-LD support for content negotiation.
-5. Lyo 2.3 adds Lyo Validation that supports OSLC Constraints (Shapes) and SHACL Shapes.
-6. Lyo 2.2 add Lyo Store, an Object-Graph Mapper allowing you to easily persist Lyo POJOs in a SPARQL-accessible triplestore. It also includes most features added in 3.0.0-SNAPSHOT except anything that would break OSLC 2 compatibility (back in the day when OSLC 3 spec draft had incompatible changes, OSLC 3.0 OASIS Standard is backwards compatible with OSLC 2).
+4. Lyo 2.4 added JSON-LD support for content negotiation.
+5. Lyo 2.3 added Lyo Validation that supports OSLC Constraints (Shapes) and SHACL Shapes.
+6. Lyo 2.2 added Lyo Store, an Object-Graph Mapper allowing you to easily persist Lyo POJOs in a SPARQL-accessible triplestore. It also includes most features added in 3.0.0-SNAPSHOT except anything that would break OSLC 2 compatibility (back in the day when OSLC 3 spec draft had incompatible changes, OSLC 3.0 OASIS Standard is backwards compatible with OSLC 2).
 7. Lyo 2.1.2 was the first stable build produced by the new Lyo leadership in 2016 after the project was mostly dormant since 2013. It also includes conservative bugfixes from 3.0.0-SNAPSHOT.
