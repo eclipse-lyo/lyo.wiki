@@ -14,7 +14,7 @@
 	2. We also upgraded Jena from 4.0.0 to 4.2.0 but no breakage is expected there.
 4. Switch Lyo to `5.0.0.alpha4`
 	1. If your code fails, it's most likely due to the [SPARQL-related changes in Jena 4.3](https://jena.apache.org/documentation/sparql-apis/#changes).
-5. Make sure the release candidate is `5.0.0.CR` and the final release is `5.0.0.Final`. This way OSGi and Maven IDs will be 100% unified.
+
 
 **How should I upgrade from Lyo 2.4.0?**
 
