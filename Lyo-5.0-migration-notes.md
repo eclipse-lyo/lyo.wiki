@@ -7,7 +7,7 @@
 	1. If you code fails to build due to missing Lyo artifacts, most likely you were using the "old old" Wink-based client. Migrate to the new Lyo client introduced in Lyo 4.0.
 	2. If your build fails for any other reason, or succeeds but fails to run correctly, it's JDK upgrade.
 2. Switch Lyo to `5.0.0.alpha2`.
-	1. If you code fails to build due to missing Lyo artifacts, it's because you were using the old Wink-based client. Migrate to the new Lyo client introduced in Lyo 4.0. **See [an example of a migration](https://github.com/OSLC/lyo-samples/commit/4cb6562facfffc393c81afb5a811366cea61fee6) from the old client in Lyo Samples.**
+	1. If you code fails to build due to missing Lyo artifacts, it's because you were using the old Wink-based client. Migrate to the new Lyo client introduced in Lyo 4.0. **See [an example of a migration](https://github.com/OSLC/lyo-samples/commit/b564fb93ebed626c99ce23d2429ea515fe17f6b4) from the old client in Lyo Samples.**
 	2. If your build fails for any other reason, or succeeds but fails to run correctly, it's the Jena 4.0 upgrade. See the Git history of the Lyo project to see what changes we had to do throughout our codebase to run with Jena 4.0 code.
 3. Switch Lyo to `5.0.0.alpha3`.
 	1. If your code fails, most likely it's because of the Jersey upgrade from 2.25 to 2.35. **See [an example of an update](https://github.com/oslc-op/refimpl/commit/82c7ccef65af7a292c40bbee51a84b92a81add1d) in OSLC 2020 Reference Implementation.**
@@ -22,7 +22,7 @@ See [the Javadocs for 5.0.0](https://download.eclipse.org/lyo/docs/all/5.0.0.Fin
 Two major upgrades needed:
 
 - From JAX-RS 1.1 to JAX-RS 2.0 (and from Wink to another JAX-RS framework because Wink was EOLed and put in Apache Attic ca. 2015). 
-- To the new Lyo Client (see [example](https://github.com/OSLC/lyo-samples/commit/4cb6562facfffc393c81afb5a811366cea61fee6)) and then follow the 4.x->5.0 migration guide above.
+- To the new Lyo Client (see an [example](https://github.com/OSLC/lyo-samples/commit/b564fb93ebed626c99ce23d2429ea515fe17f6b4)) and then follow the 4.x->5.0 migration guide above.
 
 You can also delete Eclipse Maven repositories from you POM files because Lyo is on Maven Central since 4.0.
 
