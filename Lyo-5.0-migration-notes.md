@@ -7,10 +7,10 @@
 	1. If you code fails to build due to missing Lyo artifacts, most likely you were using the "old old" Wink-based client. Migrate to the new Lyo client introduced in Lyo 4.0.
 	2. If your build fails for any other reason, or succeeds but fails to run correctly, it's JDK upgrade.
 2. Switch Lyo to `5.0.0.alpha2`.
-	1. If you code fails to build due to missing Lyo artifacts, it's because you were using the old Wink-based client. Migrate to the new Lyo client introduced in Lyo 4.0.
+	1. If you code fails to build due to missing Lyo artifacts, it's because you were using the old Wink-based client. Migrate to the new Lyo client introduced in Lyo 4.0. **See [an example of a migration](https://github.com/OSLC/lyo-samples/commit/4cb6562facfffc393c81afb5a811366cea61fee6) from the old client in Lyo Samples.**
 	2. If your build fails for any other reason, or succeeds but fails to run correctly, it's the Jena 4.0 upgrade. See the Git history of the Lyo project to see what changes we had to do throughout our codebase to run with Jena 4.0 code.
 3. Switch Lyo to `5.0.0.alpha3`.
-	1. If your code fails, most likely it's because of the Jersey upgrade from 2.25 to 2.35.
+	1. If your code fails, most likely it's because of the Jersey upgrade from 2.25 to 2.35. **See [an example of an update](https://github.com/oslc-op/refimpl/commit/82c7ccef65af7a292c40bbee51a84b92a81add1d) in OSLC 2020 Reference Implementation.**
 	2. We also upgraded Jena from 4.0.0 to 4.2.0 but no breakage is expected there.
 4. Switch Lyo to `5.0.0.alpha4`
 	1. If your code fails, it's most likely due to the [SPARQL-related changes in Jena 4.3](https://jena.apache.org/documentation/sparql-apis/#changes).
