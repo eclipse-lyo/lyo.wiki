@@ -2,7 +2,7 @@
 
 **How should I upgrade from Lyo 4.0.0 or 4.1.0?**
 
-1. Switch `artifactId` of all Lyo dependencies to `5.0.0.Final`. If everything works, bingo! Otherwise, read on.
+1. Switch the `artifactId` of all Lyo dependencies to `5.0.0.Final`. If everything works, bingo! Otherwise, read on.
 1. Switch Lyo to `5.0.0.alpha1`. This release drop JDK 8 support, removes `server/wink` and `server/registry` components.
 	1. If you code fails to build due to missing Lyo artifacts, most likely you were using the "old old" Wink-based client. Migrate to the new Lyo client introduced in Lyo 4.0.
 	2. If your build fails for any other reason, or succeeds but fails to run correctly, it's JDK upgrade.
