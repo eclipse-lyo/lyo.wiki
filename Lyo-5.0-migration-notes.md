@@ -40,7 +40,7 @@ This is because release engineering work would take a long time and will distrac
 
 **Why should I upgrade to the new versions of Lyo?**
 
-1. Lyo 5.x **addresses [CVE-2021-41042](https://nvd.nist.gov/vuln/detail/CVE-2021-41042)** as well as CVEs in Jena (RDF/XML-related) and Jersey.
+1. **Lyo 5.0 addresses ⚠️ [CVE-2021-41042](https://nvd.nist.gov/vuln/detail/CVE-2021-41042)** as well as CVEs in Jena (RDF/XML-related) and Jersey.
 2. Lyo 4.1 adds oslc-ui library for easier support of OSLC Delegated UIs.
 3. Lyo 4.0 allows you to migrate from Apache Wink to any JAX-RS 2.0 compatible framework, e.g. Jersey 2.x. Wink is abandoned since 2015. *There was no Lyo 3.0 release because of (a) abandoning a 3.0.0-SNAPSHOT "branch" and (b) to avoid confusion with OSLC 3 spec effort.*
 4. Lyo 2.4 adds JSON-LD support for content negotiation.
