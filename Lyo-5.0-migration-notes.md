@@ -19,7 +19,7 @@ See [the Javadocs for 5.0.0](https://download.eclipse.org/lyo/docs/all/5.0.0.Fin
 
 **How should I upgrade from Lyo 2.4.0?**
 
-Migrate to the new Lyo Client and then follow the 4.x->5.0 migration guide above.
+Migrate to the new Lyo Client (see [example](https://github.com/OSLC/lyo-samples/commit/4cb6562facfffc393c81afb5a811366cea61fee6)) and then follow the 4.x->5.0 migration guide above.
 
 You can also delete Eclipse Maven repositories from you POM files because Lyo is on Maven Central since 4.0.
 
