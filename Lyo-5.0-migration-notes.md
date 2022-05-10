@@ -1,3 +1,44 @@
+## Migration of the codebase
+
+**How should I upgrade from Lyo 4.0.0 or 4.1.0?**
+
+1. Switch Lyo to `5.0.0.beta1` if everything work, bingo! Otherwise, read on.
+1. Switch Lyo to `5.0.0.alpha1`. This release drop JDK 8 support, removes `server/wink` and `server/registry` components.
+	1. If you code fails to build due to missing Lyo artifacts, most likely you were using the "old old" Wink-based client. Migrate to the new Lyo client introduced in Lyo 4.0.
+	2. If your build fails for any other reason, or succeeds but fails to run correctly, it's JDK upgrade.
+2. Switch Lyo to `5.0.0.alpha2`.
+	1. If you code fails to build due to missing Lyo artifacts, it's because you were using the old Wink-based client. Migrate to the new Lyo client introduced in Lyo 4.0.
+	2. If your build fails for any other reason, or succeeds but fails to run correctly, it's the Jena 4.0 upgrade. See the Git history of the Lyo project to see what changes we had to do throughout our codebase to run with Jena 4.0 code.
+3. Switch Lyo to `5.0.0.alpha3`.
+	1. If your code fails, most likely it's because of the Jersey upgrade from 2.25 to 2.35.
+	2. We also upgraded Jena from 4.0.0 to 4.2.0 but no breakage is expected there.
+4. Switch Lyo to `5.0.0.alpha4`
+	1. If your code fails, it's most likely due to the [SPARQL-related changes in Jena 4.3](https://jena.apache.org/documentation/sparql-apis/#changes).
+5. Make sure the release candidate is `5.0.0.CR` and the final release is `5.0.0.Final`. This way OSGi and Maven IDs will be 100% unified.
+
+**How should I upgrade from Lyo 2.4.0?**
+
+Migrate to the new Lyo Client and then follow the 4.x->5.0 migration guide above.
+
+You can also delete Eclipse Maven repositories from you POM files because Lyo is on Maven Central since 4.0.
+
+**How should I upgrade from Lyo 2.2.0?**
+
+You need to make 2 major upgrades:
+
+- From Jena 2.x (aka HP Labs Jena) to Jena 4.x, and
+- From JAX-RS 1.1 to JAX-RS 2.0 (and from Wink to another JAX-RS framework because Wink was EOLed and put in Apache Attic ca. 2015). 
+
+**How should I upgrade from Lyo 2.1.2?**
+
+Make sure you have migrated to JDK 8 and continue with the steps for Lyo 2.1.2 upgrade.
+
+**How should I upgrade from 1.x, 2.0.0, or 3.0.0-SNAPSHOT**?
+
+Upgrade from JDK 7 to JDK 8 and switch Lyo version to 2.1.2 (except for the dependencies in the `lyo.server` group, such as `oauth-webapp`; keep them at 2.1.0). Then continue with the steps for Lyo 2.2.0 upgrade.
+
+## Common questions
+
 **Why did Lyo drop Jena 3.x support?**
 
 Becase Jena published an RDF/XML related CVE was published for Jena that we deem quite relevant for Lyo users. Andrew from Eclipse Lyo engaged with Jena developers to help backporting the CVE patch from 4.x to 3.17.0 to produce 3.17.1 but Jena developers decided that they don't have time to focus on maintaining two branches of Jena.
