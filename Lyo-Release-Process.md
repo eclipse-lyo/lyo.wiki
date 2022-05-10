@@ -72,7 +72,7 @@ Steps:
 
 > Once you have confirmed that the release build has concluded, you can do these steps, no need to wait for the Maven Central promotion.
 
-Revert the release comment to go back to the snapshot version if you released a milestone build:
+if you released a milestone build, revert the release comment to go back to the snapshot version:
 
 ```
 git checkout master
@@ -82,7 +82,7 @@ git commit -m "Continue the SNAPSHOT development"
 git push
 ```
 
-If you released a final release, use `versions:set` to set the next planned version with the `SNAPSHOT` modifier, e.g. for 4.1.0 release:
+If you released a ```final``` release, use `versions:set` to set the next planned version with the `SNAPSHOT` modifier, e.g. for 4.1.0 release:
 
 ```
 git checkout master
