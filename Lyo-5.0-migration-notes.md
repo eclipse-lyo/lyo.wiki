@@ -19,16 +19,16 @@ See [the Javadocs for 5.0.0](https://download.eclipse.org/lyo/docs/all/5.0.0.Fin
 
 **How should I upgrade from Lyo 2.4.0?**
 
-Migrate to the new Lyo Client (see [example](https://github.com/OSLC/lyo-samples/commit/4cb6562facfffc393c81afb5a811366cea61fee6)) and then follow the 4.x->5.0 migration guide above.
+Two major upgrades needed:
+
+- From JAX-RS 1.1 to JAX-RS 2.0 (and from Wink to another JAX-RS framework because Wink was EOLed and put in Apache Attic ca. 2015). 
+- To the new Lyo Client (see [example](https://github.com/OSLC/lyo-samples/commit/4cb6562facfffc393c81afb5a811366cea61fee6)) and then follow the 4.x->5.0 migration guide above.
 
 You can also delete Eclipse Maven repositories from you POM files because Lyo is on Maven Central since 4.0.
 
 **How should I upgrade from Lyo 2.2.0?**
 
-You need to make 2 major upgrades:
-
-- From Jena 2.x (aka HP Labs Jena) to Jena 4.x, and
-- From JAX-RS 1.1 to JAX-RS 2.0 (and from Wink to another JAX-RS framework because Wink was EOLed and put in Apache Attic ca. 2015). 
+A major upgrade from Jena 2.x (aka HP Labs Jena) to Jena 4.x is needed.
 
 **How should I upgrade from Lyo 2.1.2?**
 
