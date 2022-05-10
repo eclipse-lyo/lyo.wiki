@@ -7,7 +7,7 @@ Becase Jena published an RDF/XML related CVE was published for Jena that we deem
 Because Jena dropped JDK 8 support. They did this for 2 reasons mainly:
 
 1. Use the new JSON-LD library that adds JSON-LD 1.1 support, which is written from scratch in Java 11.
-2. Switch from Apache HttpClient to the [new java.net.HTTP client](https://www.baeldung.com/java-9-http-client). **Lyo 5.x does not change the underlying implementation in the Lyo client compared to 4.x. We still rely on the JAX-RS 2.0 client interface and in most cases it will use Apache HttpClient behind the scenes.**
+2. Switch from Apache HttpClient to the [new java.net.HTTP client](https://www.baeldung.com/java-9-http-client). **Lyo 5.x does not change the underlying implementation in the Lyo client compared to 4.x. We still rely on the JAX-RS 2.0 client interface and in most cases it will use Apache HttpClient 4.x behind the scenes.**
 
 **Why did Lyo update Jersey?**
 
