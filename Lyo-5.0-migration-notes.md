@@ -5,7 +5,7 @@
 1. Switch the `artifactId` of all Lyo dependencies to `5.0.0.Final`. If everything works, bingo! Otherwise, read on.
 1. Switch Lyo to `5.0.0.alpha1`. This release drops the JDK 8 support, removes `server/wink` and `server/registry` components.
 	1. If you code fails to build due to missing Lyo artifacts, most likely you were using the "old old" Wink-based client. Migrate to the new Lyo client introduced in Lyo 4.0.
-	2. If your build fails for any other reason, or succeeds but fails to run correctly, it's JDK upgrade.
+	2. If your build fails for any other reason, or succeeds but fails to run correctly, it's likely the JDK upgrade. If you are missing `lyo-validation`, please reply in [lyo#248](https://github.com/eclipse/lyo/pull/248).
 2. Switch Lyo to `5.0.0.alpha2`.
 	1. If you code fails to build due to missing Lyo artifacts, it's because you were using the old Wink-based client. Migrate to the new Lyo client introduced in Lyo 4.0. **See [an example of a migration](https://github.com/OSLC/lyo-samples/commit/b564fb93ebed626c99ce23d2429ea515fe17f6b4) from the old client in Lyo Samples.**
 	2. If your build fails for any other reason, or succeeds but fails to run correctly, it's the Jena 4.0 upgrade. See the Git history of the Lyo project to see what changes we had to do throughout our codebase to run with Jena 4.0 code.
