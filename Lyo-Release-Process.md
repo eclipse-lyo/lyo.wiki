@@ -118,19 +118,19 @@ Stable:
 
 You will need to run the steps below twice. First to release a candidate (eg. 4.0.0.CR), and then - if all goes well - make a final release (4.0.0.Final). The same steps apply for both phases, except for the choice of version number. The final step has a variation, which is detailed below.
 
-1.  Switch to the master branch of LyoDesigner and do a `git pull`.
-2.  Create a new branch for the release.
-3.  Run on the command line (cd to lyo.designer folder first):  
+1. Switch to the master branch of LyoDesigner and do a `git pull`.
+1. Create a new branch for the release.
+1. Run on the command line (cd to lyo.designer folder first):  
     `mvn -f pom.xml tycho-versions:set-version -DnewVersion='<versionNumner>' -DforceStdout -B`
-	1.  Set <versionNumber> to, e.g., 4.0.0.CR or 4.0.0.Final
-	2.  That is, make sure to add .Final to a final version. Otherwise update will not work.
-        3. **WARNING** Make sure Lyo Designer does not default to a SNAPSHOT version of Lyo SDK libs: `<subModelOperations xsi:type="tool_1:SetValue" featureName="lyoVersion" valueExpression="['4.0.0'/]"/>`.
+    1.  Set <versionNumber> to, e.g., 4.0.0.CR or 4.0.0.Final
+    1.  That is, make sure to add .Final to a final version. Otherwise update will not work.
+    1. **WARNING** Make sure Lyo Designer does not default to a SNAPSHOT version of Lyo SDK libs: `<subModelOperations xsi:type="tool_1:SetValue" featureName="lyoVersion" valueExpression="['4.0.0'/]"/>`.
 1.  For the org.eclipse.lyo.oslc4j.plugins artifact
-    - Manually change the Lyo version from which the plugins are to be made:  `<lyo.version>4.0.0</lyo.version>`. **important** you need to make sure that this version of lyo SDK actually exists on the maven central repository. that is, Lyo should always be released before we release Lyo Designer, unless you are prepared to release older versions of Lyo as plugins.
-    - Update the artifact version as well!
+    1. Manually change the Lyo version from which the plugins are to be made:  `<lyo.version>4.0.0</lyo.version>`. **important** you need to make sure that this version of lyo SDK actually exists on the maven central repository. that is, Lyo should always be released before we release Lyo Designer, unless you are prepared to release older versions of Lyo as plugins.
+    1. Update the artifact version as well!
 1. Run the following commands in bash to verify a clean version update:
-	- `grep --exclude-dir=.git --exclude-dir=target --exclude-dir=bin -rE "qualifier" . 2>/dev/null`
-	- `grep --exclude-dir=.git --exclude-dir=target --exclude-dir=bin -rE "SNAPSHOT" . 2>/dev/null`
+   1. `grep --exclude-dir=.git --exclude-dir=target --exclude-dir=bin -rE "qualifier" . 2>/dev/null`
+   1. `grep --exclude-dir=.git --exclude-dir=target --exclude-dir=bin -rE "SNAPSHOT" . 2>/dev/null`
 1.  Push the branch and make a pull request.  
 1.  Merge. This will trigger the CI build to create artefacts on edge. (might want to go to [https://ci.eclipse.org/lyo/job/lyo-designer-master/](https://ci.eclipse.org/lyo/job/lyo-designer-master/) and manually start the build to make it faster)
 1.  Once edge is built, run the release job https://ci.eclipse.org/lyo/job/lyo-designer-release/build?delay=0sec to copy artefacts from edge to stable THis will prompt you for the version id. Enter something like `4.0.0.Final`.
