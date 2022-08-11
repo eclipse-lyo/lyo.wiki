@@ -116,14 +116,14 @@ Stable:
 
 ---
 
-You will need to run the steps below twice. First to release a candidate (eg. 4.0.0.CR), and then - if all goes well - make a final release (4.0.0.RELEASE). The same steps apply for both phases, except for the choice of version number. The final step has a variation, which is detailed below.
+You will need to run the steps below twice. First to release a candidate (eg. 4.0.0.CR), and then - if all goes well - make a final release (4.0.0.Final). The same steps apply for both phases, except for the choice of version number. The final step has a variation, which is detailed below.
 
 1.  Switch to the master branch of LyoDesigner and do a `git pull`.
 2.  Create a new branch for the release.
 3.  Run on the command line (cd to lyo.designer folder first):  
     `mvn -f pom.xml tycho-versions:set-version -DnewVersion='<versionNumner>' -DforceStdout -B`
 		1.  Set <versionNumber> to, e.g., 4.0.0.CR or 4.0.0.Final
-		2.  That is, make sure to add .RELEASE to a final version. Otherwise update will not work.
+		2.  That is, make sure to add .Final to a final version. Otherwise update will not work.
         3. **WARNING** Make sure Lyo Designer does not default to a SNAPSHOT version of Lyo SDK libs: `<subModelOperations xsi:type="tool_1:SetValue" featureName="lyoVersion" valueExpression="['4.0.0'/]"/>`.
 1.  For the org.eclipse.lyo.oslc4j.plugins artifact
     - Manually change the Lyo version from which the plugins are to be made:  `<lyo.version>4.0.0</lyo.version>`. **important** you need to make sure that this version of lyo SDK actually exists on the maven central repository. that is, Lyo should always be released before we release Lyo Designer, unless you are prepared to release older versions of Lyo as plugins.
@@ -133,14 +133,14 @@ You will need to run the steps below twice. First to release a candidate (eg. 4.
 	- `grep --exclude-dir=.git --exclude-dir=target --exclude-dir=bin -rE "SNAPSHOT" . 2>/dev/null`
 1.  Push the branch and make a pull request.  
 1.  Merge. This will trigger the CI build to create artefacts on edge. (might want to go to [https://ci.eclipse.org/lyo/job/lyo-designer-master/](https://ci.eclipse.org/lyo/job/lyo-designer-master/) and manually start the build to make it faster)
-1.  Once edge is built, run the release job https://ci.eclipse.org/lyo/job/lyo-designer-release/build?delay=0sec to copy artefacts from edge to stable THis will prompt you for the version id. Enter something like `4.0.0.RELEASE`.
-1.  Once stable is built, run the promote job [https://ci.eclipse.org/lyo/job/lyo-designer-promote/](https://ci.eclipse.org/lyo/job/lyo-designer-promote/). THis will prompt you for the version id. Enter something like `4.0.0.RELEASE`.
+1.  Once edge is built, run the release job https://ci.eclipse.org/lyo/job/lyo-designer-release/build?delay=0sec to copy artefacts from edge to stable THis will prompt you for the version id. Enter something like `4.0.0.Final`.
+1.  Once stable is built, run the promote job [https://ci.eclipse.org/lyo/job/lyo-designer-promote/](https://ci.eclipse.org/lyo/job/lyo-designer-promote/). THis will prompt you for the version id. Enter something like `4.0.0.Final`.
 1. You should bring the `master` branch to a SNAPSHOT/qualifier state. 
     1. If you just made a release candidate, (e.g., alpha1, beta1, CR), 
         1. Do a Git revert and push this commit.
         1. make sure the plugins & binaries are all ok.
         1. Go to Step 1 above to do the final release
-    1. If you did a RELEASE (i.e., a final release), bump the version number up a bit: `mvn -f pom.xml tycho-versions:set-version -DnewVersion='<versionNumber>' -DforceStdout -B`.  Set the `<versionNumber>` to something such as `4.0.1-SNAPSHOT` or `4.1.0-SNAPSHOT`. You can push this directly to master. 
+    1. If you did a 'Final' release (i.e., a final release), bump the version number up a bit: `mvn -f pom.xml tycho-versions:set-version -DnewVersion='<versionNumber>' -DforceStdout -B`.  Set the `<versionNumber>` to something such as `4.0.1-SNAPSHOT` or `4.1.0-SNAPSHOT`. You can push this directly to master. 
         1. **WARNING!** Do not forget to manually change the Lyo version in `org.eclipse.lyo.oslc4j.plugins` from which the plugins are to be made. (same version as what was just been bumped to). `<lyo.version>4.1.0-SNAPSHOT</lyo.version>`
         1. The new snapshot will be built and released to "edge"
         1. You are done!
