@@ -136,7 +136,7 @@ You will need to run the steps below twice. First to release a candidate (eg. 4.
 1.  Once edge is built, run the release job https://ci.eclipse.org/lyo/job/lyo-designer-release/build?delay=0sec to copy artefacts from edge to stable THis will prompt you for the version id. Enter something like `4.0.0.RELEASE`.
 1.  Once stable is built, run the promote job [https://ci.eclipse.org/lyo/job/lyo-designer-promote/](https://ci.eclipse.org/lyo/job/lyo-designer-promote/). THis will prompt you for the version id. Enter something like `4.0.0.RELEASE`.
 1. You should bring the `master` branch to a SNAPSHOT/qualifier state. 
-    1. If you just made a release candidate, (e.g., M1, RC), 
+    1. If you just made a release candidate, (e.g., alpha1, beta1, CR), 
         1. Do a Git revert and push this commit.
         1. make sure the plugins & binaries are all ok.
         1. Go to Step 1 above to do the final release
