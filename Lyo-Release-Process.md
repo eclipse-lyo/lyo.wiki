@@ -5,7 +5,7 @@ The plan is to make two releases: one candidate and one final. Suggested version
 | devel           | `4.0.0-SNAPSHOT` | `4.0.0.qualifier` |
 | alpha/beta      | `4.0.0.alpha`    | `4.0.0.alpha`|
 | candidate       | `4.0.0.CR`       | `4.0.0.CR`        |
-| final (release) | `4.0.0`          | `4.0.0.Final`   |
+| final (release) | `4.0.0.Final`          | `4.0.0.Final`   |
 | devel-next      | `4.1.0-SNAPSHOT` | `4.1.0.qualifier` |
 
 **NB!** Make sure to always to a Git revert after you made a candidate (or alpha/beta/milestone) release. This avoids double deploy of non-SNAPSHOT artifacts that can break the Jenkins build.
@@ -13,7 +13,7 @@ The plan is to make two releases: one candidate and one final. Suggested version
 ## Admin & overall process
 
 1. Check the handbook and determine the next available Wednesday slot ([should conclude](https://www.eclipse.org/projects/handbook/#release-review) on the 1st or 3rd Wed of the month) for the release.
-2. When making a RC, create a release. Paste the CHANGELOG into he Description under the Basic tab; select Type A diligence.
+2. When making a `CR`, create a release. Paste the CHANGELOG into he Description under the Basic tab; select Type A diligence.
 3. **(skip until 2022-12-01)** Request release review by sending an email to the EMO (use a "Schedule a review for this release" link to create an email from template!). Will land at EMO and they will create a Gitlab ticket.
 4. **(skip until 2022-12-01)** Generate IP Log. Will land at EMO/IP and an IPZilla ticket will be created automatically.
 5. **(skip until 2022-12-01)**  Request a release approval from the PMC once you have a Gitlab link and (preferable, but not strictly necessary) an approval of the IP log. It's just an email, and having the links to the release entry, Gitlab and IPzilla tickets should be enough.
@@ -96,7 +96,7 @@ git push
 
 ## Part 2: Lyo Designer
 
-> Note that the OSGI bundles module and the default SDK version in the model depend on the Lyo SDK version. Make sure to finalize the Lyo #.#.#.RC release before Lyo Designer #.#.#.RC and Lyo #.#.# before Lyo Designer #.#.#.RELEASE
+> Note that the OSGI bundles module and the default SDK version in the model depend on the Lyo SDK version. Make sure to finalize the Lyo #.#.#.CR release before Lyo Designer #.#.#.CR and Lyo #.#.# before Lyo Designer #.#.#.Final
 
 Order of steps:
 
@@ -116,13 +116,13 @@ Stable:
 
 ---
 
-You will need to run the steps below twice. First to release a candidate (eg. 4.0.0.RC), and then - if all goes well - make a final release (4.0.0.RELEASE). The same steps apply for both phases, except for the choice of version number. The final step has a variation, which is detailed below.
+You will need to run the steps below twice. First to release a candidate (eg. 4.0.0.CR), and then - if all goes well - make a final release (4.0.0.RELEASE). The same steps apply for both phases, except for the choice of version number. The final step has a variation, which is detailed below.
 
 1.  Switch to the master branch of LyoDesigner and do a `git pull`.
 2.  Create a new branch for the release.
 3.  Run on the command line (cd to lyo.designer folder first):  
     `mvn -f pom.xml tycho-versions:set-version -DnewVersion='<versionNumner>' -DforceStdout -B`
-		1.  Set <versionNumber> to, e.g., 4.0.0.RC or 4.0.0.RELEASE
+		1.  Set <versionNumber> to, e.g., 4.0.0.CR or 4.0.0.Final
 		2.  That is, make sure to add .RELEASE to a final version. Otherwise update will not work.
         3. **WARNING** Make sure Lyo Designer does not default to a SNAPSHOT version of Lyo SDK libs: `<subModelOperations xsi:type="tool_1:SetValue" featureName="lyoVersion" valueExpression="['4.0.0'/]"/>`.
 1.  For the org.eclipse.lyo.oslc4j.plugins artifact
