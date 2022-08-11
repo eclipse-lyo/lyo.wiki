@@ -122,8 +122,8 @@ You will need to run the steps below twice. First to release a candidate (eg. 4.
 2.  Create a new branch for the release.
 3.  Run on the command line (cd to lyo.designer folder first):  
     `mvn -f pom.xml tycho-versions:set-version -DnewVersion='<versionNumner>' -DforceStdout -B`
-		1.  Set <versionNumber> to, e.g., 4.0.0.CR or 4.0.0.Final
-		2.  That is, make sure to add .Final to a final version. Otherwise update will not work.
+	1.  Set <versionNumber> to, e.g., 4.0.0.CR or 4.0.0.Final
+	2.  That is, make sure to add .Final to a final version. Otherwise update will not work.
         3. **WARNING** Make sure Lyo Designer does not default to a SNAPSHOT version of Lyo SDK libs: `<subModelOperations xsi:type="tool_1:SetValue" featureName="lyoVersion" valueExpression="['4.0.0'/]"/>`.
 1.  For the org.eclipse.lyo.oslc4j.plugins artifact
     - Manually change the Lyo version from which the plugins are to be made:  `<lyo.version>4.0.0</lyo.version>`. **important** you need to make sure that this version of lyo SDK actually exists on the maven central repository. that is, Lyo should always be released before we release Lyo Designer, unless you are prepared to release older versions of Lyo as plugins.
