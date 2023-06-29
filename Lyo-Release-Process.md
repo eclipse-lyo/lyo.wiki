@@ -35,7 +35,7 @@ Maven plugin.
 ### Phase 1a: New version, Git push, and Eclise Maven release deploy
 
 1. Make sure you are on master and the repo is clean and pulled.
-1. `mvn versions:set -DnewVersion=4.1.0.xx`
+1. `mvn versions:set -DnewVersion="4.1.0.xx"`
 1. If the release is a `Final` one, edit the `CHANGELOG.md` and replace  `[Unreleased]` with `[#.#.#]`
 1. Push to a new branch and create a PR. 
 1. if the release is `Final`, get at least one approval.
