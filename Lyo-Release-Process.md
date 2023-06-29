@@ -58,15 +58,15 @@ Steps:
 4. In another terminal, run `java -jar client-toolchain/target/client-toolchain-0.0.1-SNAPSHOT-jar-with-dependencies.jar` from the `/src` dir to populate servers with data.
 5. Test manually that the linking across adaptors and the Query Capability works.
 
-### Phase 1c:  Promote to Maven Central (ask Andrew)
+### Phase 1c:  Promote to Maven Central
 
-> Only Andrew has the credentials to OSSRH. They [don't support 2FA](https://issues.sonatype.org/browse/NEXUS-17372), so it's not optimal to share the credentials from the security PoV.
-
-2. Only  Andrew: Log in to https://oss.sonatype.org/#welcome (legacy host, Lyo is on the "legacy" host) and go to **[Staging Repositories](https://oss.sonatype.org/#stagingRepositories)**. Ask Andrew for 
-3. Click **Close**. This may take a few minutes. See [OSSRH docs](https://central.sonatype.org/publish/release/) for more info.
-4. Click **Release** (you may need to refresh first). Leave *Automatically Drop* option ON unless you know what you are doing (the release action is irreversible anyway).
+1. Log in to https://oss.sonatype.org/#welcome (legacy host, Lyo is on the "legacy" host) 
+1. go to **[Staging Repositories](https://oss.sonatype.org/#stagingRepositories)**.
+3. Select the listed Lyo repository and click **Close**. This may take a few minutes. See [OSSRH docs](https://central.sonatype.org/publish/release/) for more info.
+4. Click **Release** (you may need to refresh first (every few minutes)). In pop up window, leave *Automatically Drop* option ON unless you know what you are doing (the release action is irreversible anyway).
 5. Publish the previously saved draft (pre)release note under https://github.com/eclipse/lyo/releases
-6. Keep refreshing from time to time. When the list becomes empty, the release is finished! Visit https://repo1.maven.org/maven2/org/eclipse/lyo/oslc4j/core/oslc4j-core/ to check if the artifacts were promoted to Maven Central from OSSRH already (this usually takes around 2hrs).
+6. Keep refreshing on sonatype from time to time (every few minutes). When the list becomes empty, the release is finished! 
+7. Visit https://repo1.maven.org/maven2/org/eclipse/lyo/oslc4j/core/oslc4j-core/ to check if the artifacts were promoted to Maven Central from OSSRH already (this usually takes around 2hrs).
  
 ### Phase 1d: Bring the master branch back to the SNAPSHOT state
 
