@@ -106,6 +106,7 @@ Notes relating to the dependencies between Lyo Designer and the Lyo SDK:
 Before starting the release process for Lyo Designer
 1. Finalize the release process of the Lyo SDK. 
 1. Update the above modules, to refer to the released Final version of the Lyo SDK.  
+1. Push the changes to master for LyoDesigner
 1. Start the release process for LyoDesigner
 
 Links:
