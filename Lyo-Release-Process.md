@@ -13,18 +13,19 @@ The plan is to make two releases: one candidate and one final. Suggested version
 ## Admin & overall process
 
 1. Check the handbook and determine the next available Wednesday slot ([should conclude](https://www.eclipse.org/projects/handbook/#release-review) on the 1st or 3rd Wed of the month) for the release.
-2. When making a `CR`, create a release. Paste the CHANGELOG into he Description under the Basic tab; select Type A diligence.
+1. When making a `CR`, create a release. Paste the CHANGELOG into he Description under the Basic tab; select Type A diligence.
 1. Check for the date of the last release that passed a review (👁️ -marked) on https://projects.eclipse.org/projects/technology.lyo. Do the following steps only if more than 1 year passed since:
    1. Request release review by sending an email to the EMO (use a "Schedule a review for this release" link to create an email from template!). Will land at EMO and they will create a Gitlab ticket.
    1. ~~Generate IP Log. Will land at EMO/IP and an IPZilla ticket will be created automatically.~~ Need to use the new "Eclipse Dash"  
 Maven plugin.
    1. Request a release approval from the PMC once you have a Gitlab link and (preferable, but not strictly necessary) an approval of the IP log. It's just an email, and having the links to the release entry, Gitlab and IPzilla tickets should be enough.
-6. Make a Beta release while you wait 2 weeks. Email lyo-dev.
-7. Make a candidate CR release after you get a GO decision for the release.
-8. Test and email CR info to lyo-dev and wait 24h. Also test that the refimpl works with the CR.
-9. When ready to make the final release, edit and update the release note if necessary (for example, to update the release date).
-10. Make a final release (See steps below)
-11. Announce on lyo-dev, oslc-op, and the OSLC Forum.
+1. Make a Beta release while you wait 2 weeks. Email lyo-dev.
+1. Make a candidate CR release after you get a GO decision for the release.
+1. Test and email CR info to lyo-dev and wait 24h. Also test that the refimpl works with the CR.
+1. When ready to make the final release, edit and update the release note (on https://projects.eclipse.org/projects/technology.lyo/) - iff necessary 
+   1. Only necessary, if - for example - you need to update the release date.
+1. Make a final release (See steps below)
+1. Announce on lyo-dev, oslc-op, and the OSLC Forum.
 
 
 ## Part 1: SDK libraries to Maven Central
@@ -36,29 +37,29 @@ Maven plugin.
 1. Make sure you are on master and the repo is clean and pulled.
 1. `mvn versions:set -DnewVersion=4.1.0.xx`
 1. If the release is a `Final` one, edit the `CHANGELOG.md` and replace  `[Unreleased]` with `[#.#.#]`
-1. Push to a new branch and create a PR. Get at least one approval if the release is `Final`.
-1. We need to wait for the build to succeed on [Eclipse Lyo Jenkins](https://ci.eclipse.org/lyo/view/1Enabled/job/Lyo%20multibranch/job/master/).
-1. Tag the release
-	1. `git tag v4.1.0.xx`
+1. Push to a new branch and create a PR. 
+1. if the release is `Final`, get at least one approval.
+1. Once reviewed & approved, merge the PR to master.
+1. Wait for the build to succeed on [Eclipse Lyo Jenkins](https://ci.eclipse.org/lyo/view/1Enabled/job/Lyo%20multibranch/job/master/).
+1. Pull the latest master, and tag the release
+	1. `git tag v4.1.0.xx`  (previously, final releases were tagged without "final". In future, we should add "final" to the tag.)
 	2. `git push --tags`
-1. Create a draft release note (draft pre-release if you are releasing a candidate) under https://github.com/eclipse/lyo/releases. Add a CHANGELOG link in the description (make sure to point to the tagged revision, not to master):
+1. Create a draft release note under https://github.com/eclipse/lyo/releases. 
+    1. if you are releasing a candidate, check the "Set as a pre-release" checkbox
+    1. Set the appropriate tag under "choose a tag"
+    1. Duplicate the relevant content from the ChangeLog, but also add a statement that "This content is a duplicate of the [Change Log](https://github.com/eclipse/lyo/blob/v4.1.0.xx/CHANGELOG.md) (make sure to point to the tagged revision, not to master)
+    1. Once done, save by pressing “Save draft” (and not “publish release”)
 
 ![](https://i.imgur.com/kaBC5G0.png)
 
 
 ### Phase 1b: Testing on OSLC RefImpl
 
-> *Note:* this a test of the SDK and not the Designer. We are not re-generating the OSLC Server code using the Designer Generator at this stage.
-
-> **NB!** Make sure to test without having any entries for the `lyo-releases` repository in the POM files. Also, it is recommended to run `rm -rf ~/.m2/repository/org/eclipse/lyo` to be 100% sure that the packages will load from Maven Central and that no modules like `parent` are forgotten.
-
 Steps:
 
-1. In the `src/pom.xml`, update the `version.lyo` and `version.lyo.oslc-ui` values.
-2. Run `mvn clean package` inside the `/src` dir.
-3. Build and start 4 Docker images by running `docker-compose up --build` from the `/src` dir.
-4. In another terminal, run `java -jar client-toolchain/target/client-toolchain-0.0.1-SNAPSHOT-jar-with-dependencies.jar` from the `/src` dir to populate servers with data.
-5. Test manually that the linking across adaptors and the Query Capability works.
+1. Go to the [Refimpl Actions](https://github.com/oslc-op/refimpl/actions/workflows/maven-acceptance-manual.yml)
+1. click run workflow
+1. wait for success.
 
 ### Phase 1c:  Promote to Maven Central
 
