@@ -90,7 +90,7 @@ If you released a ```final``` release, use `versions:set` to set the next planne
 ```
 git checkout master
 git pull
-mvn versions:set -DnewVersion=4.2.0-SNAPSHOT
+mvn versions:set -DnewVersion="4.2.0-SNAPSHOT"
 # Edit the `CHANGELOG.md` and add the `[Unreleased]` template from the bottom of the file to the top
 git commit -m "Continue the SNAPSHOT development"
 git push
