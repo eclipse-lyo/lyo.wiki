@@ -150,7 +150,7 @@ You will need to run the steps below twice. First to release a candidate (eg. 4.
         1. Bump the version number up a bit: `mvn -f pom.xml org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion='<versionNumber>' -DforceStdout -B`.  Set the `<versionNumber>` to something such as `4.0.1-SNAPSHOT` or `4.1.0-SNAPSHOT`.
         1. For the org.eclipse.lyo.oslc4j.plugins artifact, manually update the artifact version. (this is not updated via the Tycho plugin above)
         1. For the org.eclipse.lyo.oslc4j.plugins artifact, manually change the Lyo version from which the plugins are to be made. (preferably, the same version as what was just been bumped to). `<lyo.version>4.1.0-SNAPSHOT</lyo.version>`
-        1. Commit and push the changes to master. 
+        1. Commit and push the changes to master. (can have the message "Continue the SNAPSHOT development")
         1. The new snapshot will be built and released to "edge"
         1. You are done!
     
