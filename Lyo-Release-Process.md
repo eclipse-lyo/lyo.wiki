@@ -16,7 +16,8 @@ The plan is to make two releases: one candidate and one final. Suggested version
 2. When making a `CR`, create a release. Paste the CHANGELOG into he Description under the Basic tab; select Type A diligence.
 1. Check for the date of the last release that passed a review (👁️ -marked) on https://projects.eclipse.org/projects/technology.lyo. Do the following steps only if more than 1 year passed since:
    1. Request release review by sending an email to the EMO (use a "Schedule a review for this release" link to create an email from template!). Will land at EMO and they will create a Gitlab ticket.
-   1. ~~Generate IP Log. Will land at EMO/IP and an IPZilla ticket will be created automatically.~~ Need to use the new Maven plugin.
+   1. ~~Generate IP Log. Will land at EMO/IP and an IPZilla ticket will be created automatically.~~ Need to use the new "Eclipse Dash"  
+Maven plugin.
    1. Request a release approval from the PMC once you have a Gitlab link and (preferable, but not strictly necessary) an approval of the IP log. It's just an email, and having the links to the release entry, Gitlab and IPzilla tickets should be enough.
 6. Make a Beta release while you wait 2 weeks. Email lyo-dev.
 7. Make a candidate CR release after you get a GO decision for the release.
