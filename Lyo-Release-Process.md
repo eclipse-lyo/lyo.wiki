@@ -1,3 +1,13 @@
+_**Actions to improve instructions the next time they are used.**_
+
+1. _In Phase1, when creating the release note, include the Change log from both Lyo and Lyo designer. This means, we need to have links to both ChangeLogs. This also means we need to tag the LyoDesigner repo (next point)_
+2. _Include instructions to tag LyoDesigner releases, in same way we tag Lyo._
+    1. _This however means that some LyoDesigner steps need to be done in Phase1. _
+    1. _So, instead of Part1 (Lyo) and Part2 (LyoDesiger), we need a general Phase1, before we do specific Lyo/LyoDesigner steps._
+
+
+## Admin & overall process
+
 The plan is to make two releases: one candidate and one final. Suggested version qualifiers are suggested below ([Maven version sort reference](https://stackoverflow.com/a/31482463/464590)):
 
 | Stage           |    SDK version   | Designer version  |
@@ -10,7 +20,6 @@ The plan is to make two releases: one candidate and one final. Suggested version
 
 **NB!** Make sure to always to a Git revert after you made a candidate (or alpha/beta/milestone) release. This avoids double deploy of non-SNAPSHOT artifacts that can break the Jenkins build.
 
-## Admin & overall process
 
 1. Check the handbook and determine the next available Wednesday slot ([should conclude](https://www.eclipse.org/projects/handbook/#release-review) on the 1st or 3rd Wed of the month) for the release.
 1. When making a `CR`, create a release. Paste the CHANGELOG into he Description under the Basic tab; select Type A diligence.
