@@ -44,9 +44,10 @@ Maven plugin.
 ### Phase 1a: New version, Git push, and Eclise Maven release deploy
 
 1. Make sure you are on master and the repo is clean and pulled.
+1. create a new branch 
 1. `mvn versions:set -DnewVersion="4.1.0.xx"`
 1. If the release is a `Final` one, edit the `CHANGELOG.md` and replace  `[Unreleased]` with `[#.#.#]`
-1. Push to a new branch and create a PR. 
+1. Push that new branch and create a PR. 
 1. if the release is `Final`, get at least one approval.
 1. Once reviewed & approved, merge the PR to master.
 1. Wait for the build to succeed on [Eclipse Lyo Jenkins](https://ci.eclipse.org/lyo/view/1Enabled/job/Lyo%20multibranch/job/master/).
