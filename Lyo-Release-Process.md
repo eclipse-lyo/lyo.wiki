@@ -23,13 +23,12 @@ The plan is to make two releases: one candidate and one final. Suggested version
 
 1. Check the handbook and determine the next available Wednesday slot ([should conclude](https://www.eclipse.org/projects/handbook/#release-review) on the 1st or 3rd Wed of the month) for the release.
 1. When making a `CR`, create a release. Paste the CHANGELOG into he Description under the Basic tab; select Type A diligence.
-1. Check for the date of the last release that passed a review (👁️ -marked) on https://projects.eclipse.org/projects/technology.lyo. Do the following steps only if more than 1 year passed since:
-   1. Request release review by sending an email to the EMO (use a "Schedule a review for this release" link to create an email from template!). Will land at EMO and they will create a Gitlab ticket.
-   1. ~~Generate IP Log. Will land at EMO/IP and an IPZilla ticket will be created automatically.~~ Need to use the new "Eclipse Dash"  
-Maven plugin.
-   1. Request a release approval from the PMC once you have a Gitlab link and (preferable, but not strictly necessary) an approval of the IP log. It's just an email, and having the links to the release entry, Gitlab and IPzilla tickets should be enough.
-1. Make a Beta release while you wait 2 weeks. Email lyo-dev.
-1. Make a candidate CR release after you get a GO decision for the release.
+1. Check for the date of the last Progress Review through https://gitlab.eclipse.org/eclipsefdn/emo-team/emo/-/issues/?sort=created_date&state=all&search=lyo&first_page_size=20. Do the following steps only if more than 1 year passed since the last Progress Review:
+   1. Request Progress Review through the "[Create a Progress Review](https://projects.eclipse.org/projects/technology.lyo/create-progress-review)" from https://projects.eclipse.org/projects/technology.lyo. This request will land at EMO and they will create a Gitlab ticket.
+   1. Follow these instructions to automatically create IP Team Review Requests https://github.com/eclipse-dash/dash-licenses?tab=readme-ov-file#automatic-ip-team-review-requests
+   1. Request a release approval from the PMC once you have a Gitlab link and (preferable, but not strictly necessary) an approval of the IP log. You can do this from the "Send Email to the PMC" you can find under https://projects.eclipse.org/projects/technology.lyo. Send a simple email, with simple links to the release entry, Gitlab ticket should be enough.
+1. While you wait 2 weeks, make a candidate CR1 release . Email lyo-dev to invite people to test it.
+1. After you get a GO decision for the release, Make a candidate CR2 release - IF significant changes were made to the repo since CR1.
 1. Test and email CR info to lyo-dev and wait 24h. Also test that the refimpl works with the CR.
 1. When ready to make the final release, edit and update the release note (on https://projects.eclipse.org/projects/technology.lyo/) - iff necessary 
    1. Only necessary, if - for example - you need to update the release date.
@@ -66,7 +65,7 @@ Maven plugin.
 ### Phase 1b: Testing on OSLC RefImpl
 
 Steps:
-
+1. Edit the pom.xml of the refImpl to set the Lyo version to that of the relesae to test.
 1. Go to the [Refimpl Actions](https://github.com/oslc-op/refimpl/actions/workflows/maven-acceptance-manual.yml)
 1. click run workflow
 1. wait for success.
