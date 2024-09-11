@@ -8,7 +8,10 @@ _**Actions to improve instructions the next time they are used.**_
 
 ## Admin & overall process
 
-The plan is to make two releases: one candidate and one final. Suggested version qualifiers are suggested below ([Maven version sort reference](https://stackoverflow.com/a/31482463/464590)):
+When aiming for a final release, the plan is to first make one candidate release just before the final release, with little space in between for any significant changes.
+In between final releases, at some milestones during development, it can be desired to make alpha/beta releases.  
+
+We adopt the version qualifiers as suggested below ([Maven version sort reference](https://stackoverflow.com/a/31482463/464590)):
 
 | Stage           |    SDK version   | Designer version  |
 | --------        | ---------------- | ----------------- |
@@ -18,27 +21,47 @@ The plan is to make two releases: one candidate and one final. Suggested version
 | final (release) | `4.0.0.Final`    | `4.0.0.Final`     |
 | devel-next      | `4.1.0-SNAPSHOT` | `4.1.0.qualifier` |
 
-**NB!** Make sure to always to a Git revert after you made a candidate (or alpha/beta/milestone) release. This avoids double deploy of non-SNAPSHOT artifacts that can break the Jenkins build.
+**NB!** 
+* alpha/beta/candidate/final releases are exactly that - releases. Eclipse however only requires a formal review process on final releases. 
+* major/minor/service releases are all final releases, and hence also require formal review process.
+* Make sure to always **directly** do a Git revert after you make a release (or alpha/beta/candidate/final) release. This avoids double deploy of non-SNAPSHOT artifacts that can break the Jenkins build.
+* When aiming for a final release: 
+    1. Initiate the Eclipse release process
+    1. While being processed, create a Candidate release
+    1. Once release is approved, create the Final release.
 
+To make a Final release
 
-1. Check the handbook and determine the next available Wednesday slot ([should conclude](https://www.eclipse.org/projects/handbook/#release-review) on the 1st or 3rd Wed of the month) for the release.
-1. When making a `CR`, create a release. Paste the CHANGELOG into he Description under the Basic tab; select Type A diligence.
-1. Check for the date of the last Progress Review through https://gitlab.eclipse.org/eclipsefdn/emo-team/emo/-/issues/?sort=created_date&state=all&search=lyo&first_page_size=20. Do the following steps only if more than 1 year passed since the last Progress Review:
-   1. Request Progress Review through the "[Create a Progress Review](https://projects.eclipse.org/projects/technology.lyo/create-progress-review)" from https://projects.eclipse.org/projects/technology.lyo. This request will land at EMO and they will create a Gitlab ticket.
-   1. Follow these instructions to automatically create IP Team Review Requests https://github.com/eclipse-dash/dash-licenses?tab=readme-ov-file#automatic-ip-team-review-requests
-   1. Request a release approval from the PMC once you have a Gitlab link and (preferable, but not strictly necessary) an approval of the IP log. You can do this from the "Send Email to the PMC" you can find under https://projects.eclipse.org/projects/technology.lyo. Send a simple email, with simple links to the release entry, Gitlab ticket should be enough.
-1. While you wait 2 weeks, make a candidate CR1 release . Email lyo-dev to invite people to test it.
-1. After you get a GO decision for the release, Make a candidate CR2 release - IF significant changes were made to the repo since CR1.
-1. Test and email CR info to lyo-dev and wait 24h. Also test that the refimpl works with the CR.
-1. When ready to make the final release, edit and update the release note (on https://projects.eclipse.org/projects/technology.lyo/) - iff necessary 
-   1. Only necessary, if - for example - you need to update the release date.
+1. Get familar with the review process in the [Eclipse Foundation Project Handbook](https://www.eclipse.org/projects/handbook/#release-review).
+
+1. Create a release note from the "Create a new release" link on the [Eclipse Lyo project page](https://projects.eclipse.org/projects/technology.lyo)
+    1. Set the release Name to the Final release version you are aiming for. (ANDREW: Should we not have notes for beta/candidates?)
+    1. Paste the CHANGELOG of both Lyo and LyoDesigner into the Description under the Basic tab; 
+    1. Select Type A diligence. (ANDREW! tHIS CANNOT BE FOUND)
+1. Check for the date of the last Progress Review through this query https://gitlab.eclipse.org/eclipsefdn/emo-team/emo/-/issues/?sort=created_date&state=all&search=lyo&first_page_size=20. 
+1. If more than 1 year passed since the last Progress Review, we are required to do a Progress Review. In this case do the following steps:
+   1. <ANDREW! DOES THIS MEAN WE DON'T NEED TO DO REVIEW AT ALL WITHIN THAT YEAR? OTHERWISE, WHICH PARTS BELOW ARE STILL NECESSARY WITHIN THAT YEAR?>
+   1. Request Progress Review through the "[Create a Progress Review](https://projects.eclipse.org/projects/technology.lyo/create-progress-review)" from https://projects.eclipse.org/projects/technology.lyo. 
+        * This request will land at EMO and they will ultimatly (after a few days) create a Gitlab ticket. You will receive an email with the ticket URL.
+        * For reference, see this [ticket for Lyo release 6.0.0](https://gitlab.eclipse.org/eclipsefdn/emo-team/emo/-/issues/802) which shows what steps will be needed for approval. 
+
+    1. The review will require you to provide 3rd party dependencies provided (i.e. notice file, SBOM, etc. ). So, you can prepare for this while waiting for the ticket to be created. Create IP Team Review Requests
+        * Follow [these instructions](https://github.com/eclipse-dash/dash-licenses?tab=readme-ov-file#automatic-ip-team-review-requests)
+        * (ANDREW: SOMETHING HAPPEN HERE! WHAT DO WE WAIT FOR? WHERE DO WE PUT THIS INFORMATION)
+   1. Once you get the Gitlab link from the EMO mail and (preferable, but not strictly necessary) an approval of the IP log, Request a release approval from the PMC. 
+        * You can do this from the "Send Email to the PMC" you can find under https://projects.eclipse.org/projects/technology.lyo. Send a simple email, with simple links to the release entry, Gitlab ticket should be enough.
+1. While you wait for the Progress review approval, make a candidate CR1 release.
+    1. Don't forget to revert git repo as soon as you make the release. 
+    1. Test that the refimpl works with the CR.
+    1. Email lyo-dev to invite people to test it.
+1. Once you get a GO decision for the release, Make a new candidate CR2 release - IF significant changes were made to the repo since CR1.
+1. When ready to make the final release, edit and update the release note on https://projects.eclipse.org/projects/technology.lyo/ - iff necessary 
+   1. This is only necessary, if - for example - you need to update the release date, or a change in the change log.
 1. Make a final release (See steps below)
 1. Announce on lyo-dev, oslc-op, and the OSLC Forum.
 
 
 ## Part 1: SDK libraries to Maven Central
-
-> **Minor releases on Eclipse require release review.** Make sure to schedule one ASAP, they only take place twice a month.
 
 ### Phase 1a: New version, Git push, and Eclise Maven release deploy
 
@@ -53,8 +76,8 @@ The plan is to make two releases: one candidate and one final. Suggested version
 1. Pull the latest master, and tag the release
 	1. `git tag v4.1.0.xx`  (previously, final releases were tagged without "final". In future, we should add "final" to the tag.)
 	2. `git push --tags`
-1. Create a draft release note under https://github.com/eclipse/lyo/releases. 
-    1. if you are releasing a candidate, check the "Set as a pre-release" checkbox
+1. Draft a new release note under https://github.com/eclipse/lyo/releases. 
+    1. if you are releasing a candidate (Andrew: What about betas? Do we do this at all? Do we mean non-final here?), check the "Set as a pre-release" checkbox
     1. Set the appropriate tag under "choose a tag"
     1. Duplicate the relevant content from the ChangeLog, but also add a statement that "This content is a duplicate of the [Change Log](https://github.com/eclipse/lyo/blob/v4.1.0.xx/CHANGELOG.md) (make sure to point to the tagged revision, not to master)
     1. Once done, save by pressing “Save draft” (and not “publish release”)
@@ -65,7 +88,7 @@ The plan is to make two releases: one candidate and one final. Suggested version
 ### Phase 1b: Testing on OSLC RefImpl
 
 Steps:
-1. Edit the pom.xml of the refImpl to set the Lyo version to that of the relesae to test.
+1. Edit the pom.xml of the refImpl to set the Lyo version to that of the release to test. (Andrew: Do we do the change on master, or create a branch that we push?)
 1. Go to the [Refimpl Actions](https://github.com/oslc-op/refimpl/actions/workflows/maven-acceptance-manual.yml)
 1. click run workflow
 1. wait for success.
@@ -142,6 +165,7 @@ You will need to run the steps below twice. First to release a candidate (eg. 4.
 1. Run the following commands in bash to verify a clean version update. Besides test plugins, there should be no artefact that refers to a qualifier nor SNAPSHOT version:
    1. `grep --exclude-dir=.git --exclude-dir=target --exclude-dir=bin -rE "qualifier" . 2>/dev/null`
    1. `grep --exclude-dir=.git --exclude-dir=target --exclude-dir=bin -rE "SNAPSHOT" . 2>/dev/null`
+1. (ANDREW! RIGHT SPOT TO DO THIS?) If the release is a `Final` one, edit the `CHANGELOG.md` and replace  `[Unreleased]` with `[#.#.#]`
 1.  Push the branch and make a pull request.  
 1.  Merge. This will trigger the CI build to create artefacts on edge. (might want to go to [https://ci.eclipse.org/lyo/job/lyo-designer-master/](https://ci.eclipse.org/lyo/job/lyo-designer-master/) and manually start the build to make it faster)
 1. Once edge is built, download/update and test LyoDesigner. 
@@ -149,7 +173,17 @@ You will need to run the steps below twice. First to release a candidate (eg. 4.
    1. Does it generate code as expected?
    1. Does it have the correct plugin versions? Select `Help > About Lyo Designer > Installation Details` and then check the versions of `Installed Software`.
    1. In a generated OSLC Server, make sure that the generated `Application` class has the right version ID, e.g. *Generated by Lyo Designer 4.0.0.CR* and DOES NOT include a timestamp. Timestamp is a sign of a `.qualifier` version in OSGI manifests.
-1. run the release job https://ci.eclipse.org/lyo/job/lyo-designer-release/build?delay=0sec to copy artefacts from edge to stable THis will prompt you for the version id. (e.g., `4.0.0.CR` or `4.0.0.Final`).
+
+1. (ANDREW! RIGHT SPOT TO DO THIS?) Pull the latest master, and tag the release
+	1. `git tag v4.1.0.xx`
+	2. `git push --tags`
+1. (ANDREW! RIGHT SPOT TO DO THIS?) Draft a new release note under https://github.com/eclipse/lyo.designer/releases. 
+    1. if you are releasing a candidate (Andrew: What about betas? Do we do this at all? Do we mean non-final here?), check the "Set as a pre-release" checkbox
+    1. Set the appropriate tag under "choose a tag"
+    1. Duplicate the relevant content from the ChangeLog, but also add a statement that "This content is a duplicate of the [Change Log](https://github.com/eclipse/lyo.designer/blob/v4.1.0.xx/CHANGELOG.md) (make sure to point to the tagged revision, not to master)
+    1. Once done, save by pressing “Save draft” (and not “publish release”)
+
+1. run the release job https://ci.eclipse.org/lyo/job/lyo-designer-release/build?delay=0sec to copy artefacts from edge to stable This will prompt you for the version id. (e.g., `4.0.0.CR` or `4.0.0.Final`).
 1.  Once stable is built, run the promote job [https://ci.eclipse.org/lyo/job/lyo-designer-promote/](https://ci.eclipse.org/lyo/job/lyo-designer-promote/). THis will prompt you for the version id. (e.g., `4.0.0.CR` or `4.0.0.Final`)
 1. Bring the `master` branch to a SNAPSHOT/qualifier state. This steps differs depending on whether you just made a `Candidate` (e.g., alpha1, beta1, CR) or `Final` release.
     * If you made a Candidate release 
@@ -162,5 +196,6 @@ You will need to run the steps below twice. First to release a candidate (eg. 4.
         1. Commit and push the changes to master. (can have the message "Continue the SNAPSHOT development")
         1. The new snapshot will be built and released to "edge"
         1. You are done!
+1. (ANDREW! This is right time to do this?) Publish the previously saved draft (pre)release note under https://github.com/eclipse/lyo.designer/releases
     
  
