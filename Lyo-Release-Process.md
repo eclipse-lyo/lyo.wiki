@@ -114,10 +114,12 @@ Steps:
 1. Edit the pom.xml files (needed in all 6 projects) of the refImpl to set the Lyo version to that of the release to test.
 1. Push the branch to Github and create a PR
 1. Go to the [Refimpl Actions](https://github.com/oslc-op/refimpl/actions/workflows/maven-acceptance-manual.yml)
-1. click run workflow
-1. Select the branch where we made the change
+    1. click run workflow 
+    1. (Andrew: select the "CI acceptance tests (MANUAL)" action?)
+    1. Select the branch where we made the change
 1. wait for success.
 1. Merge branch to master if/when the workflow succeeds.
+    1. (Andrew: but the standard tests failed. https://github.com/oslc-op/refimpl/pull/295. Merge anyway?)
 
 ### Phase 1c:  Promote to Maven Central
 
@@ -126,7 +128,7 @@ Steps:
 3. Select the listed Lyo repository and click **Close**. This may take a few minutes. See [OSSRH docs](https://central.sonatype.org/publish/release/) for more info.
 4. Click **Release** (you may need to refresh first (every few minutes)). In pop up window, leave *Automatically Drop* option ON unless you know what you are doing (the release action is irreversible anyway).
 5. Publish the previously saved draft (pre)release note under https://github.com/eclipse/lyo/releases
-     1. I am suggesting we move this from here, and add it to the end of the whole process.
+     1. I am suggesting we move this from here, and add it to the end of the whole process. Since we want to capture LyoDesigner changes first.
 6. Keep refreshing on sonatype from time to time (every few minutes). When the list becomes empty, the release is finished! 
 7. Visit https://repo1.maven.org/maven2/org/eclipse/lyo/oslc4j/core/oslc4j-core/ to check if the artifacts were promoted to Maven Central from OSSRH already (this usually takes around 2hrs).
  
@@ -134,26 +136,32 @@ Steps:
 
 > Once you have confirmed that the release build has concluded, you can do these steps, no need to wait for the Maven Central promotion.
 
-if you released a milestone (Andrew: or non-final? because also Candidates?) build, revert the release comment to go back to the snapshot version (Andrew: this will also revert the changes to the ChanageLog. Which is exactly waht we want, right?):
+**if you released a milestone** (Andrew: or non-final? because also Candidates?) 
+  1. build, revert the release comment to go back to the snapshot version 
+  1. (Andrew: this will also revert the changes to the ChanageLog. Which is exactly waht we want, right?):
 
-```
-git checkout master
-git pull
-git revert --no-commit HEAD
-git commit -m "Continue the SNAPSHOT development"
-git push
-```
+        ```
+        git checkout master
+        git pull
+        git revert --no-commit HEAD
+        git commit -m "Continue the SNAPSHOT development"
+        git push
+        ```
 
-If you released a ```final``` release, use `versions:set` to set the next planned version with the `SNAPSHOT` modifier, e.g. for 4.1.0 release (Andrew: We also need to say that we should change the Changelog, and add a new section for the new SNAPSHOT?):
+**If you released a `final` release**:
+  1. use `versions:set` to set the next planned version with the `SNAPSHOT` modifier, e.g. for 4.1.0 release :
+        ```
+        git checkout master
+        git pull
+        mvn versions:set -DnewVersion="4.2.0-SNAPSHOT"
+        ```
 
-```
-git checkout master
-git pull
-mvn versions:set -DnewVersion="4.2.0-SNAPSHOT"
-# Edit the `CHANGELOG.md` and add the `[Unreleased]` template from the bottom of the file to the top
-git commit -m "Continue the SNAPSHOT development"
-git push
-```
+  1. Edit the `CHANGELOG.md` and add the `[Unreleased]` template from the bottom of the file to the top
+  1. Commit and push the changes.
+        ```
+        git commit -m "Continue the SNAPSHOT development"
+        git push
+        ```
 
 
 ## Part 2: Lyo Designer
@@ -169,14 +177,16 @@ Stable:
 
 - [Update site releases](https://download.eclipse.org/lyo/p2/stable/)
 
-### Notes & Preparations
+### Notes
 
 Notes relating to the dependencies between Lyo Designer and the Lyo SDK:
 1. the OSGI bundles module (org.eclipse.lyo.oslc4j.plugins) depend on a specific version of the Lyo SDK. This is set with `<properties>...<lyo.version>...</lyo.version></properties>`
 1. Lyo Designer (org.eclipse.lyo.tools.toolchain.design) proposes a default version of the Lyo SDK for newly created models. This can be see in the 4+ places in the file `description/ToolChainModel.odesign`, by searching for `featureName="lyoVersion" valueExpression=...`
 
+### Preparations
+
 Before starting the release process for Lyo Designer
-1. Finalize the release process of the Lyo SDK. 
+1. Finalize the release process of the Lyo SDK. (Andrew: Or, at least make sure the Lyo binaries are available to be referenced and used by LyoDesigner when modules are updated in next step).
 1. Update the above modules, to refer to the corresponding version of the Lyo SDK.  
 1. Push the changes to master for LyoDesigner
 1. Start the release process for LyoDesigner
