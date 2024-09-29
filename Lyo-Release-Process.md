@@ -88,13 +88,13 @@ The overall process to make a Final release (including its Candidate release)
 1. Make sure you are on master and the repo is clean and pulled.
 1. create a new branch 
 1. `mvn versions:set -DnewVersion="4.1.0.xx"`
-1. If the release is a `Final` one, edit the `CHANGELOG.md` and replace  `[Unreleased]` with `[#.#.#]` (Andrew: So if candiate/beta, will the release note (later) show "snapshot"?)
+1. If the release is a `Final` one, edit the `CHANGELOG.md` and replace  `[Unreleased]` with `[#.#.#]` (Andrew: What about if the release is candiate or beta, What do we do? and how can we make sure the content under Final is not lost if it is also written under cR or Beta?)
 1. Push that new branch and create a PR. 
 1. if the release is `Final`, get at least one approval.
 1. Once reviewed & approved, merge the PR to master.
 1. Wait for the build to succeed on [Eclipse Lyo Jenkins](https://ci.eclipse.org/lyo/view/1Enabled/job/Lyo%20multibranch/job/master/).
 1. Pull the latest master, and tag the release
-	1. `git tag v4.1.0.xx`  (previously, final releases were tagged without "final". In future, we should add "final" to the tag.)
+	1. `git tag v4.1.0.xx`  (previously, final releases were tagged without "final". In future, we should add "final" (Andrew: or is it "Final"?) to the tag.)
 	2. `git push --tags`
 1. Draft a new release note under https://github.com/eclipse/lyo/releases. 
     1. if you are releasing a candidate (Andrew: What about betas? Do we do this at all? Do we mean non-final here? It is not clear to me which notes we ought to have. beta, CR and Final? Or should the Final simply override the CR, for example?), check the "Set as a pre-release" checkbox
@@ -134,7 +134,7 @@ Steps:
 
 > Once you have confirmed that the release build has concluded, you can do these steps, no need to wait for the Maven Central promotion.
 
-if you released a milestone build, revert the release comment to go back to the snapshot version:
+if you released a milestone (Andrew: or non-final? because also Candidates?) build, revert the release comment to go back to the snapshot version (Andrew: this will also revert the changes to the ChanageLog. Which is exactly waht we want, right?):
 
 ```
 git checkout master
@@ -144,7 +144,7 @@ git commit -m "Continue the SNAPSHOT development"
 git push
 ```
 
-If you released a ```final``` release, use `versions:set` to set the next planned version with the `SNAPSHOT` modifier, e.g. for 4.1.0 release:
+If you released a ```final``` release, use `versions:set` to set the next planned version with the `SNAPSHOT` modifier, e.g. for 4.1.0 release (Andrew: We also need to say that we should change the Changelog, and add a new section for the new SNAPSHOT?):
 
 ```
 git checkout master
@@ -229,6 +229,7 @@ The steps below apply to release a candidate (eg. 4.0.0.CR), as well as to make 
         1. For the org.eclipse.lyo.oslc4j.plugins artifact, manually change the Lyo version from which the plugins are to be made. (preferably, the same version as what was just been bumped to). `<lyo.version>4.1.0-SNAPSHOT</lyo.version>`
         1. Commit and push the changes to master. (can have the message "Continue the SNAPSHOT development")
         1. The new snapshot will be built and released to "edge"
+        1. (Andrew: We here also need to say that we should change the changelog to add a new section for the new SNAPSHOT?)
         1. You are done!
  
 ## Part 3: Publish and Announce the release
