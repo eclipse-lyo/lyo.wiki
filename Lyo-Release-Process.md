@@ -138,7 +138,6 @@ Steps:
 
 **If you released a non-`Final`**:
   1. build, revert the release comment to go back to the snapshot version 
-  1. (Andrew: this will also revert the changes to the ChanageLog. Which is exactly waht we want, right?):
 
         ```
         git checkout master
